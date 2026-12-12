@@ -1,0 +1,50 @@
+{
+  "name": "bot-cs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "botHub: hộp thư chung đa kênh (Facebook, Instagram, WhatsApp, Shopee, TikTok, Zalo) có bot AI, thống kê và chấm điểm CS",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:worker": "tsx watch src/worker/index.ts",
+    "dev:web": "npm --prefix web run dev",
+    "build": "tsc -p tsconfig.json && npm --prefix web run build",
+    "start:server": "node dist/server/index.js",
+    "start:worker": "node dist/worker/index.js",
+    "migrate": "tsx src/db/migrate.ts",
+    "seed:kb": "tsx src/db/seed-kb.ts",
+    "seed:demo": "tsx src/db/seed-demo.ts",
+    "eval": "tsx eval/run-eval.ts",
+    "lark:alert-test": "node dist/scripts/lark-alert-test.js",
+    "images:platform-sweep": "node dist/scripts/platform-image-sweep.js",
+    "meta:fix-auto": "node dist/scripts/meta-auto-backfill.js",
+    "meta:fix-shared-cards": "node dist/scripts/meta-fix-shared-cards.js",
+    "meta:resubscribe-pages": "node dist/scripts/meta-resubscribe-pages.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm --prefix web run typecheck && npm --prefix wa-bridge run typecheck",
+    "test:wa": "npm --prefix wa-bridge test",
+    "test": "vitest run",
+    "test:db": "vitest run -c vitest.db.config.ts",
+    "lint": "eslint src eval test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0",
+    "@hono/node-server": "2.1.11",
+    "hono": "^4.7.0",
+    "openai": "7.69.0",
+    "pg": "^8.16.0",
+    "pino": "^9.6.0",
+    "tsx": "^4.19.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.11.0",
+    "eslint": "^9.25.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.30.0",
+    "vitest": "^5.1.2"
+  }
+}

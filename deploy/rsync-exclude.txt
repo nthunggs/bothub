@@ -1,0 +1,13 @@
+# Loại khỏi rsync khi cài lên VPS: bí mật, dữ liệu, thư mục dựng, lịch sử git
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/
+data-demo/
+backups/
+.codegraph/
+.git/
+*.log
+.DS_Store

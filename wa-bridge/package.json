@@ -1,0 +1,23 @@
+{
+  "name": "bot-cs-wa-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cầu nối WhatsApp thiết bị liên kết (quét mã QR) cho botHub: giữ phiên Baileys, nhận và gửi tin, ký chữ ký như các cầu nối khác",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "baileys": "7.2.0",
+    "pino": "^9.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0",
+    "vitest": "^5.1.2"
+  }
+}

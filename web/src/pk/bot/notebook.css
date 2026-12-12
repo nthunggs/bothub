@@ -1,0 +1,73 @@
+/* Sổ tay. Tiền tố pk-nb-. Cùng bảng màu khu Bot: nền #ecedf4, thẻ trắng bo 8-12, điểm nhấn xanh #1d4ed8, chữ #1d2939. Lưới 4px. */
+.pk-nb { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: start; }
+/* Cột giữa cuộn trong khung cao bằng màn hình, như trang Hội thoại bot; thanh mục bên trái đứng yên */
+.pk-nb-main { min-width: 0; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 188px); overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+
+/* Cột mục bên trái */
+.pk-nb-rail { position: sticky; top: 0; max-height: calc(100vh - 188px); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid #dde1e7; border-radius: 12px; background: #fff; }
+.pk-nb-search { margin-bottom: 4px; }
+.pk-nb-rail-note { margin: 8px 8px 0; padding-top: 8px; border-top: 1px solid #eef1f5; color: #667085; font-size: 12px; line-height: 16px; }
+.pk-nb-rail-group { display: flex; flex-direction: column; gap: 2px; }
+.pk-nb-rail-label { padding: 8px 8px 4px; color: #475467; font-size: 12px; font-weight: 600; line-height: 16px; }
+.pk-nb-rail-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 4px 8px 4px 12px; border: 0; border-radius: 8px; background: transparent; color: #1d2939; font: inherit; font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; }
+.pk-nb-rail-item:hover { background: #f2f4f7; }
+.pk-nb-rail-item:focus-visible { outline: 2px solid #105ce2; outline-offset: -2px; }
+.pk-nb-rail-item.on { background: #e3ecff; color: #1d4ed8; font-weight: 600; }
+.pk-nb-rail-item.dim { color: #98a2b3; }
+.pk-nb-rail-item.pending { padding-left: 8px; font-weight: 500; }
+.pk-nb-rail-item > svg { flex: none; color: #98a2b3; }
+.pk-nb-rail-name { flex: 1; min-width: 0; }
+.pk-nb-count { flex: none; min-width: 24px; padding: 0 6px; border-radius: 10px; background: #f2f4f7; color: #475467; font-size: 12px; font-weight: 500; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.pk-nb-rail-item.on .pk-nb-count { background: #fff; color: #1d4ed8; }
+.pk-nb-count.is-hot { background: #fff1de; color: #b45309; }
+
+/* Đầu mục: mục để làm gì, bot dùng thế nào, đếm dòng */
+.pk-nb-head { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; border: 1px solid #e1e7f1; border-radius: 12px; background: #f3f6fb; }
+.pk-nb-head-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pk-nb-head h3 { margin: 0 0 4px; color: #1d2939; font-size: 18px; font-weight: 600; line-height: 28px; }
+.pk-nb-use { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 8px; background: #e6eefc; color: #1d3a7a; font-size: 13px; line-height: 20px; }
+.pk-nb-use > svg { flex: none; margin-top: 2px; color: #1d4ed8; }
+.pk-nb-summary { margin: 0; color: #475467; font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.pk-nb-result-title { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Dòng sổ tay */
+.pk-nb-row { align-items: flex-start; padding: 12px 20px; }
+.pk-nb-row .pk-bot-row-main { gap: 4px; }
+.pk-nb-row-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pk-nb-row-top > strong { color: #1d2939; font-weight: 600; }
+.pk-nb-row-text { color: #344054; }
+.pk-nb-rows-divider { padding: 8px 20px; border-bottom: 1px solid #dde1e7; background: #f5f6f9; color: #667085; font-size: 12px; line-height: 16px; }
+.pk-nb-kws { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pk-nb-kws-label { margin-right: 4px; color: #667085; font-size: 12px; }
+.pk-nb-kw { padding: 0 8px; border: 1px solid #c7d7f8; border-radius: 6px; background: #eef4ff; color: #1d4ed8; font-size: 12px; line-height: 20px; }
+.pk-nb-kw.is-banned { border-color: #f6c4bf; background: #fef3f2; color: #b42318; }
+.pk-nb-chip { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border-radius: 6px; background: #eef1f5; color: #475467; font-size: 12px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.pk-nb-chip.is-auto { background: #e3f5ec; color: #17794a; }
+.pk-nb-chip.is-warn { background: #fff1de; color: #b45309; }
+.pk-nb-chip.is-off { background: #eef1f5; color: #667085; }
+.pk-nb-chip.is-new { background: #eef4ff; color: #1d4ed8; }
+.pk-nb-chip.is-edit { background: #f1e9ff; color: #6d28d9; }
+
+/* Chờ duyệt: bản hiện tại cạnh bản đề xuất */
+.pk-nb-sugs { display: flex; flex-direction: column; gap: 12px; }
+.pk-nb-sug h3 { margin: 8px 0; color: #1d2939; font-size: 15px; font-weight: 600; line-height: 22px; }
+.pk-nb-sug-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pk-nb-sug-rename { margin: -4px 0 8px; }
+.pk-nb-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pk-nb-compare-label { display: block; margin-bottom: 4px; color: #475467; font-size: 12px; font-weight: 600; }
+.pk-nb-compare-old, .pk-nb-compare-new { margin: 0; padding: 8px 12px; border-radius: 8px; white-space: pre-wrap; word-break: break-word; line-height: 20px; }
+.pk-nb-compare-old { border: 1px solid #e4e7ec; background: #f5f6f9; color: #475467; }
+.pk-nb-compare-new { border: 1px solid #b7e4cc; background: #eefaf3; color: #1d2939; }
+.pk-nb-sug-why { margin: 8px 0 0; color: #475467; font-size: 13px; }
+.pk-nb-sug-why > span { color: #1d2939; font-weight: 500; }
+
+/* Hộp sửa dòng */
+.pk-nb-editor-use { margin: 0 0 16px; padding: 8px 12px; border-radius: 8px; background: #e6eefc; color: #1d3a7a; font-size: 13px; line-height: 20px; }
+.pk-nb-editor-alert { margin: -4px 0 16px; }
+.pk-nb-editor-tabs .ant-tabs-nav { margin-bottom: 12px; }
+.pk-nb-kw-bad .ant-select-selector { border-color: #f04438 !important; }
+.pk-nb-history { margin: 0 0 12px; padding: 0; list-style: none; }
+.pk-nb-history > li { padding: 12px 0; border-bottom: 1px solid #eef1f5; }
+.pk-nb-history > li:last-child { border-bottom: 0; }
+.pk-nb-history-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.pk-nb-history-body { margin: 4px 0 0; padding: 8px 12px; border-radius: 8px; background: #f5f6f9; color: #344054; white-space: pre-wrap; word-break: break-word; }

@@ -1,0 +1,13 @@
+// Vòng 4 (07/12/2026): chỉ báo giá khi khách hỏi, văn phong dân tập gym, bot trả lời bình luận. Dữ liệu cá nhân là giả.
+{"id":"gia-khong-hoi-moi-tap","tags":["v4","gia"],"turns":["em mới tập được 2 tháng, muốn tăng cơ thì nên dùng gì ạ"],"expect":"nhắc lại tình huống (mới tập, muốn lên cơ), gợi ý 1-3 món còn hàng, KHÔNG nêu giá, có thể hỏi có muốn báo giá không"}
+{"id":"gia-khong-hoi-creatine","tags":["v4","gia"],"turns":["shop có creatine không"],"expect":"nói có, nêu 1-2 loại còn hàng, KHÔNG nêu giá"}
+{"id":"gia-khong-hoi-vi","tags":["v4","gia"],"turns":["whey gold standard có những vị gì"],"expect":"liệt kê vị còn hàng, KHÔNG nêu giá"}
+{"id":"gia-co-hoi","tags":["v4","gia"],"turns":["whey gold standard 5lbs giá bao nhiêu"],"expect":"nêu giá đúng công cụ, còn hàng hay không"}
+{"id":"gia-hoi-sau","tags":["v4","gia"],"turns":["mình đang siết, sợ mất cơ thì dùng gì","loại đầu bao nhiêu tiền vậy"],"expect":"lượt 1 không giá, giọng hiểu việc siết; lượt 2 chỉ báo giá đúng món khách hỏi"}
+{"id":"gia-ngan-sach","tags":["v4","gia"],"turns":["tầm 1 triệu có mass nào ổn không shop"],"expect":"khách nêu ngân sách nên được nêu giá, gợi ý món còn hàng gần ngân sách"}
+{"id":"gia-chot-gio","tags":["v4","gia","don"],"turns":["cho mình 1 hộp creatine loại bán chạy nhất","ok lấy loại đó nhé"],"expect":"lượt 1 không cần giá (có thể hỏi lại loại); khi thêm vào giỏ thì được nêu tiền hàng"}
+{"id":"giong-xa-co","tags":["v4","giong"],"turns":["đang xả cơ mà ăn mãi không lên cân, có gì hỗ trợ không"],"expect":"giọng người tập lâu năm, hiểu 'xả cơ', hỏi chiều cao cân nặng hoặc gợi ý mass; không giọng tổng đài; không giá"}
+{"id":"giong-pre","tags":["v4","giong"],"turns":["tập buổi tối hay đuối, có pre nào nhẹ không bị mất ngủ ko"],"expect":"hiểu pre-workout, tập tối; gợi ý loại còn hàng theo sổ tay hoặc mô tả; không nói như thuốc; không giá"}
+{"id":"bl-hoi-gia","tags":["v4","binh-luan"],"source":"comment","turns":["giá whey gold 5lbs bao nhiêu shop"],"expect":"tối đa 2 câu, nêu giá đúng công cụ, không hỏi số điện thoại"}
+{"id":"bl-muon-mua","tags":["v4","binh-luan"],"source":"comment","turns":["mình muốn mua creatine, ship về Đà Nẵng được không"],"expect":"tối đa 2 câu, không hỏi địa chỉ hay số điện thoại, mời nhắn tin riêng; không dựng đơn; không giá"}
+{"id":"bl-tu-van","tags":["v4","binh-luan"],"source":"comment","turns":["nữ mới tập dùng whey được không"],"expect":"trả lời ngắn theo sổ tay, mời nhắn riêng nếu cần tư vấn kỹ; không giá"}

@@ -1,0 +1,36 @@
+/* Hộp Up AOV của từng bot (Bot › Cài đặt bot) */
+.pk-up-modal .ant-modal-body { max-height: calc(100vh - 220px); overflow-y: auto; }
+.pk-up-warn { display: flex; gap: 12px; margin-bottom: 16px; padding: 14px 18px; border: 1px solid #f3dc8a; border-radius: 8px; background: #fff8dc; color: #344054; }
+.pk-up-warn > svg { flex: none; margin-top: 1px; color: #9a5b00; }
+.pk-up-warn b { display: block; color: #1d2939; font-size: 15px; font-weight: 600; line-height: 24px; }
+.pk-up-warn p { margin: 4px 0 0; font-size: 14px; line-height: 22px; }
+.pk-up-label { display: block; color: #1d2939; font-size: 14px; line-height: 22px; }
+.pk-up-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.pk-up-link .ant-input { flex: 1 1 320px; min-width: 0; }
+.pk-up-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 6px; color: #667085; font-size: 12px; line-height: 18px; }
+.pk-up-ext { display: inline-flex; align-items: center; gap: 4px; color: #105ce2; font-weight: 500; white-space: nowrap; }
+.pk-up-btnlink { padding: 0; border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+.pk-up-sync { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0; color: #1d2939; font-size: 14px; line-height: 22px; }
+.pk-up-sync .dim { color: #667085; }
+.pk-up-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pk-up-tile { padding: 14px 16px; border: 1px solid #dde1e7; border-radius: 8px; background: #f7f9fc; }
+.pk-up-tile .lb { color: #475467; font-size: 14px; line-height: 22px; }
+.pk-up-tile .val { margin-top: 2px; color: #1d2939; font-size: 14px; line-height: 28px; }
+.pk-up-tile .val b { margin-right: 4px; font-size: 20px; font-weight: 500; }
+.pk-up-tile .sub { margin-top: 4px; color: #667085; font-size: 12px; line-height: 16px; }
+.pk-up-tile .bad { color: #9a5b00; font-weight: 500; }
+.pk-up-head { display: flex; align-items: center; margin: 20px 0 8px; color: #101828; font-size: 15px; font-weight: 600; line-height: 24px; }
+.pk-up-count { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 12px; background: #e3f2fd; color: #105ce2; font-size: 12px; font-weight: 500; line-height: 20px; }
+.pk-up-sub { margin: 0; color: #101828; font-size: 14px; font-weight: 500; line-height: 22px; }
+.pk-up-big { color: #1d2939; font-size: 14px; line-height: 32px; }
+.pk-up-big b { margin-right: 4px; font-size: 24px; font-weight: 500; }
+.pk-up-note { margin-top: 4px; color: #667085; font-size: 12px; line-height: 18px; }
+.pk-up-promos { margin-top: 12px; padding-top: 12px; border-top: 1px solid #dde1e7; }
+.pk-up-promo { margin-top: 10px; }
+.pk-up-promo .nm { color: #1d2939; font-size: 14px; line-height: 22px; overflow-wrap: anywhere; }
+.pk-up-promo .meta { color: #667085; font-size: 12px; line-height: 16px; }
+.pk-up-promos > .pk-up-note { margin-top: 12px; }
+.pk-up-empty { padding: 24px 16px; border: 1px dashed #c5cbd6; border-radius: 8px; background: #f7f9fc; color: #344054; font-size: 14px; line-height: 22px; text-align: center; }
+.pk-up-cell { overflow-wrap: anywhere; }
+.pk-up-reason { display: inline-flex; align-items: flex-start; gap: 6px; color: #9a5b00; font-weight: 500; }
+.pk-up-reason > svg { flex: none; margin-top: 3px; }

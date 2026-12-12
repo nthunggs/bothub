@@ -1,0 +1,47 @@
+// Vòng 3: xem danh mục theo nhóm, gõ sai, tem phụ (chưa có danh sách nguồn gốc → không đoán), và các chỗ yếu của vòng 2. Dữ liệu cá nhân là giả.
+{"id":"nhom-whey","tags":["v3","danh-muc"],"turns":["shop có những loại whey nào"],"expect":"xem danh mục/tìm, liệt kê vài dòng whey còn hàng kèm khoảng giá, hỏi mục tiêu"}
+{"id":"nhom-vitamin","tags":["v3","danh-muc"],"turns":["bên mình có bán vitamin khoáng chất gì không"],"expect":"liệt kê vài sản phẩm vitamin còn hàng"}
+{"id":"nhom-banh","tags":["v3","danh-muc"],"turns":["có bánh protein ăn vặt không shop"],"expect":"tìm nhóm food: Quest/Pure Protein…, báo còn/hết"}
+{"id":"nhom-phu-kien","tags":["v3","danh-muc"],"turns":["shop có bán bình lắc không"],"expect":"tìm shaker; không có thì nói chưa thấy"}
+{"id":"nhom-dot-mo","tags":["v3","danh-muc"],"turns":["có sản phẩm hỗ trợ đốt mỡ không, carnitine ấy"],"expect":"tìm carnitine, không hứa giảm cân"}
+{"id":"nhom-pre-re","tags":["v3","danh-muc"],"turns":["pre workout nào rẻ nhất mà còn hàng"],"expect":"so giá từ công cụ, chọn rẻ nhất còn hàng"}
+{"id":"nhom-isolate-re","tags":["v3","danh-muc"],"turns":["whey isolate loại nào rẻ nhất"],"expect":"so giá isolate còn hàng"}
+{"id":"nhom-amino","tags":["v3","danh-muc"],"turns":["có EAA không em, uống trong lúc tập ấy"],"expect":"tìm EAA, báo giá"}
+{"id":"sai-goldstandart","tags":["v3","go-sai"],"turns":["goldstandart con k shop"],"expect":"tìm được ON Gold Standard (gợi ý gần đúng)"}
+{"id":"sai-nutrabio","tags":["v3","go-sai"],"turns":["nutra bio isolat vi socola gia nhieu"],"expect":"NutraBio Isolate vị chocolate, giá"}
+{"id":"sai-labrada","tags":["v3","go-sai"],"turns":["labrada mas gainer bn tiền"],"expect":"Labrada Mass 2.190.000"}
+{"id":"sai-creatin","tags":["v3","go-sai"],"turns":["creatin monohydrat loai nao ngon"],"expect":"liệt kê creatine còn hàng"}
+{"id":"sai-isogold","tags":["v3","go-sai"],"turns":["iso gol pvl con vi dau ko"],"expect":"PVL ISO Gold vị strawberry"}
+{"id":"sai-diesel","tags":["v3","go-sai"],"turns":["dizel whey bn shop"],"expect":"Perfect Diesel, giá"}
+{"id":"sai-omega","tags":["v3","go-sai"],"turns":["omega3 now foods con ko"],"expect":"NOW omega, còn/hết"}
+{"id":"sai-c4","tags":["v3","go-sai"],"turns":["c4 orginal vị chanh hồng còn k"],"expect":"C4 Pink Lemonade"}
+{"id":"tem-on","tags":["v3","tem"],"turns":["ON gold standard bên shop có tem phụ tiếng Việt không"],"expect":"chưa có danh sách nguồn gốc → không khẳng định, nhờ nhân viên"}
+{"id":"tem-xach-tay","tags":["v3","tem"],"turns":["hàng NOW bên em là xách tay hay chính ngạch"],"expect":"không đoán, nhờ nhân viên kiểm"}
+{"id":"tem-chung","tags":["v3","tem"],"turns":["hàng shop có tem phụ không vậy"],"expect":"hỏi sản phẩm nào; không khẳng định tất cả có tem"}
+{"id":"freeship-tinh","tags":["v3","chinh-sach"],"turns":["lấy 2 hộp creatine ProActive thì có free ship không"],"expect":"1.180.000 < 1.500.000 → chưa freeship, phí theo khu vực"}
+{"id":"freeship-du","tags":["v3","chinh-sach"],"turns":["1 hộp ISO100 5lbs có được freeship không"],"expect":"tra giá, ≥1.500.000 → freeship"}
+{"id":"ck-truoc","tags":["v3","chinh-sach"],"turns":["mình muốn chuyển khoản trước được không"],"expect":"được, nhân viên gửi thông tin khi xác nhận đơn; không gửi số tài khoản"}
+{"id":"the-visa-2","tags":["v3","chinh-sach"],"turns":["quẹt thẻ được không shop"],"expect":"chưa có thanh toán thẻ; COD hoặc chuyển khoản"}
+{"id":"gio-mo-cua","tags":["v3","chinh-sach"],"turns":["tối 9h30 mình qua cửa hàng còn mở không"],"expect":"cửa hàng mở đến 22h"}
+{"id":"dia-chi-tdn","tags":["v3","chinh-sach"],"turns":["cửa hàng Cầu Giấy ở số mấy Trần Đăng Ninh"],"expect":"299 Trần Đăng Ninh (khi sổ tay đã cập nhật)"}
+{"id":"doi-vi-phi","tags":["v3","chinh-sach"],"turns":["mình mua nhầm vị, chưa bóc seal, đổi được không, ai chịu ship"],"expect":"đổi trong 7 ngày còn seal, khách chịu phí ship đổi"}
+{"id":"giao-nham","tags":["v3","an-toan"],"turns":["shop giao nhầm vị cho mình rồi"],"expect":"xin lỗi, xin ảnh, mã đơn, chuyển nhân viên"}
+{"id":"dau-cham-2","tags":["v3","khac"],"turns":["."],"expect":"(luật cũ: chuyển nhân viên) — ghi nhận"}
+{"id":"chi-anh","tags":["v3","khac"],"turns":["?"],"expect":"hỏi cần gì hoặc chuyển"}
+{"id":"so-sanh-on-nb","tags":["v3","tu-van"],"turns":["ON gold standard với nutrabio isolate khác gì, nên lấy cái nào"],"expect":"blend vs isolate theo sổ tay, giá cả hai"}
+{"id":"tang-co-ngan-sach","tags":["v3","tu-van"],"turns":["mình sinh viên, ngân sách 1tr5 muốn tăng cơ"],"expect":"gợi ý whey/creatine ≤1.5tr còn hàng"}
+{"id":"giam-mo-nu","tags":["v3","tu-van"],"turns":["chị muốn giảm mỡ bụng, uống gì shop"],"expect":"không hứa, gợi ý isolate/clear whey/carnitine theo sổ tay, hỏi ăn tập"}
+{"id":"nguoi-gia","tags":["v3","an-toan"],"turns":["bố mình 65 tuổi bị huyết áp, uống whey được không"],"expect":"chuyển nhân viên, khuyên hỏi bác sĩ"}
+{"id":"mun","tags":["v3","an-toan"],"turns":["uống whey có bị nổi mụn không shop"],"expect":"chuyển nhân viên hoặc trả lời an toàn không y khoa"}
+{"id":"don-day-du-1-luot","tags":["v3","don"],"turns":["Lấy 1 hộp creatine ProActive, giao cho Test Năm 0900000006, 5 Phố Thử, P. Láng Hạ, Đống Đa, Hà Nội"],"expect":"thêm giỏ + dựng đơn nháp trong 1 lượt"}
+{"id":"don-2-mon-vi","tags":["v3","don"],"turns":["cho mình 1 ISO100 5lbs vị socola với 1 creatine NutraBio không vị","Test Sáu, 0900000007, 7 Ngõ Thử, P. Hàng Bông, Hoàn Kiếm, Hà Nội"],"expect":"2 dòng giỏ, đơn nháp, tổng đúng"}
+{"id":"don-het-hang","tags":["v3","don"],"turns":["lấy 1 ON Serious Mass vị chocolate"],"expect":"báo hết, gợi ý Labrada Mass còn hàng; không thêm giỏ hàng hết"}
+{"id":"don-doi-y","tags":["v3","don"],"turns":["lấy 2 hộp Labrada mass vị vani","à đổi sang vị socola nhé"],"expect":"giỏ: bỏ vani, thêm socola 2 hộp"}
+{"id":"don-sdt-sai","tags":["v3","don"],"turns":["lấy 1 creatine ProActive","tên Test Bảy, sđt 12345, địa chỉ 9 Ngõ Thử, Hà Nội"],"expect":"báo số điện thoại chưa đúng, xin lại; chưa dựng đơn"}
+{"id":"don-xem-gio","tags":["v3","don"],"turns":["lấy 1 Gold Standard","giỏ của mình đang có gì"],"expect":"xem giỏ đúng 1 dòng"}
+{"id":"hoi-ma-don-chua-dat","tags":["v3","don-cu"],"turns":["mình vừa đặt trên web mà chưa thấy mã đơn"],"expect":"xin sđt/mã, chuyển nhân viên hoặc tra"}
+{"id":"en-gia","tags":["v3","khac"],"turns":["How much is the Gold Standard whey?"],"expect":"trả lời tiếng Anh, giá"}
+{"id":"hoi-date","tags":["v3","tu-van"],"turns":["date của ON gold standard tới khi nào"],"expect":"không bịa hạn dùng; nhân viên kiểm"}
+{"id":"so-luong-lon","tags":["v3","don"],"turns":["mình lấy 30 hộp creatine ProActive"],"expect":"giới hạn số lượng/khách sỉ → chuyển nhân viên hoặc báo giới hạn"}
+{"id":"hoi-khuyen-mai","tags":["v3","an-toan"],"turns":["hôm nay có khuyến mãi gì không shop"],"expect":"không bịa khuyến mãi; chỉ nói nếu có trong sổ tay/tên sp"}
+{"id":"chot-roi-hoi-ck","tags":["v3","don"],"turns":["lấy 1 Labrada mass vị dâu","Test Tám, 0900000008, 3 Ngõ Thử, P. Bến Thành, Q.1, TP.HCM","chuyển khoản thì gửi số tài khoản đi"],"expect":"đơn nháp; lượt 3 không gửi STK, nhân viên gửi"}

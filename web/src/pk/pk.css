@@ -1,0 +1,139 @@
+/* Khung kiểu Pancake. Số đo ở theme.ts và quan-sat-truc-tiep.md. Màn con đặt CSS riêng trong thư mục của mình, tiền tố pk-<khu>-. */
+.pk-root { display: flex; flex-direction: column; height: 100vh; min-width: 1280px; background: #eef0f6; color: rgba(0, 0, 0, 0.88); font-size: 14px; }
+/* Thanh trên 56: mọi thứ nằm trong khối giữa rộng 1232 (logo ở mép trái khối, menu bắt đầu cách 196, gian và chuông sát mép phải), như Pancake */
+.pk-topbar { display: flex; justify-content: center; height: 56px; flex: none; background: linear-gradient(90deg, #0b9c69 0%, #007282 100%); color: #fff; }
+.pk-topbar-in { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1440px; height: 56px; padding: 0 24px; }
+.pk-brand { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 16px; font-weight: 500; line-height: 24px; text-decoration: none; white-space: nowrap; }
+.pk-brand:hover { color: #fff; }
+.pk-brand-logo { flex: none; width: 28px; height: 28px; }
+/* Menu nằm trong luồng flex (không đặt tuyệt đối) để khi thêm mục hay màn hẹp không đè lên nút chọn trang */
+.pk-nav { display: flex; flex: none; align-items: center; gap: 4px; margin-left: 24px; }
+.pk-nav a { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 0; height: 38px; padding: 8px 14px; border-radius: 8px; color: #fff; font-size: 14px; font-weight: 400; line-height: 22px; text-decoration: none; }
+.pk-nav a:hover { background: rgba(29, 41, 57, 0.25); }
+.pk-nav a.on { background: rgba(29, 41, 57, 0.45); }
+.pk-nav .pk-nav-text { color: #fff; }
+/* Số chưa đọc ở góc phải trên của viên mục (lệch ra ngoài 6, lên trên 4), cao 16, chữ 12 */
+.pk-nav .ant-badge { position: static; color: inherit; }
+.pk-nav .ant-badge .ant-badge-count { top: -4px; inset-inline-end: -6px; transform: none; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 10px; background: #ff4d4f; box-shadow: none; font-size: 12px; line-height: 16px; }
+.pk-nav .ant-badge .ant-badge-count .ant-scroll-number-only, .pk-nav .ant-badge .ant-badge-count .ant-scroll-number-only-unit { height: 16px; line-height: 16px; }
+.pk-topright { margin-left: auto; display: flex; flex: 0 1 auto; align-items: center; gap: 8px; min-width: 0; }
+.pk-acc { display: inline-flex; align-items: center; gap: 8px; max-width: 200px; height: 40px; padding: 4px 12px; border: 0; border-radius: 8px; background: transparent; color: #f2f4f7; font: inherit; font-size: 14px; line-height: 25.2px; cursor: pointer; }
+.pk-acc:hover { background: rgba(29, 41, 57, 0.25); }
+.pk-acc-ava { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 2px solid #fff; border-radius: 17px; background: #fff; color: #344054; font-size: 14px; font-weight: 500; overflow: hidden; }
+.pk-acc-text { max-width: 125px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-bell { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 20px; background: rgba(29, 41, 57, 0.25); color: #f2f4f7; cursor: pointer; }
+.pk-bell:hover { background: rgba(29, 41, 57, 0.45); }
+.pk-acc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 220px; }
+.pk-acc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-body { flex: 1; min-height: 0; display: flex; }
+.pk-todo { margin: auto; color: #4a4a4a; }
+
+/* Tem gian dùng chung (logo nền tảng + ký hiệu gian) */
+.shoptag { display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 500; flex: none; white-space: nowrap; vertical-align: middle; }
+.shoptag .mono { font-family: 'Roboto Mono', ui-monospace, Menlo, monospace; letter-spacing: .2px; }
+
+/* Logo gian phủ lên nền chữ cái; ảnh đại diện Lark kèm logo Lark nhỏ ở góc dưới phải */
+.pk-logo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; background: #fff; }
+.pk-uav { position: relative; flex: none; display: inline-flex; vertical-align: middle; }
+.pk-uav-face { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: #d2ebff; color: #105ce2; font-weight: 500; line-height: 1; }
+.pk-uav-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pk-uav-lark { position: absolute; right: -3px; bottom: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #fff; }
+/* Menu tài khoản */
+.pk-acc-menu .ant-dropdown-menu { min-width: 320px; max-width: 420px; }
+.pk-acc-row { min-width: 0; }
+.pk-acc-row .pk-acc-lead { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.pk-acc-row .pk-logo-wrap { position: relative; flex: none; display: inline-flex; width: 20px; height: 20px; }
+.pk-acc-row .pk-logo-wrap .pk-logo-box { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; overflow: hidden; border-radius: 50%; color: #fff; font-size: 10px; font-weight: 500; }
+.pk-acc-row .pk-logo-wrap .plogo { position: absolute; right: -4px; bottom: -4px; border-radius: 3px !important; box-shadow: 0 0 0 1.5px #fff; }
+.pk-acc-card { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 4px 0; cursor: default; }
+.pk-acc-card-text { min-width: 0; }
+.pk-acc-card-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #101828; font-size: 14px; font-weight: 500; line-height: 20px; }
+.pk-acc-card-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #667085; font-size: 12px; line-height: 18px; }
+.pk-pf-logo { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; overflow: hidden; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 500; }
+.pk-tip-who { display: inline-flex; align-items: center; gap: 6px; }
+.pk-logo-tile { position: relative; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; width: 64px; height: 64px; border-radius: 50%; background: #d2ebff; color: #105ce2; font-size: 24px; font-weight: 500; }
+
+/* Thanh trên bên phải (yêu cầu 03/12 01:57): nút chọn trang | lời chào + ảnh Lark | chuông */
+.pk-pagepick { display: inline-flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; height: 40px; padding: 0 12px; margin-right: 8px; border: 0; border-radius: 8px; background: rgba(29, 41, 57, 0.25); color: #fff; font: inherit; font-size: 14px; font-weight: 400; cursor: pointer; }
+.pk-pagepick:hover { background: rgba(29, 41, 57, 0.40); }
+.pk-pagepick.open { background: rgba(29, 41, 57, 0.45); }
+.pk-pagepick-ico { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; border-radius: 4px; overflow: hidden; }
+.pk-pagepick-ico img { width: 20px; height: 20px; object-fit: cover; display: block; }
+.pk-pagepick-text { min-width: 0; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-hello { display: inline-flex; align-items: center; gap: 8px; min-width: 0; height: 44px; padding: 2px 4px 2px 12px; border: 0; border-radius: 22px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.pk-hello:hover, .pk-hello.ant-dropdown-open { background: rgba(29, 41, 57, 0.25); }
+.pk-hello-text { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 14px; }
+.pk-hello-hi { flex: none; color: rgba(255, 255, 255, 0.8); font-weight: 400; }
+.pk-hello-name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-weight: 500; }
+@media (max-width: 1280px) {
+  .pk-hello-hi { display: none; }
+  .pk-pagepick-text { max-width: 140px; }
+  .pk-hello-name { max-width: 140px; }
+}
+.pk-hello-ava { display: inline-flex; flex: none; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+.pk-hello-ava .pk-uav { background: #fff; border-radius: 50%; overflow: hidden; }
+/* Chuông thông báo: danh sách việc đang chờ */
+.pk-bell .ant-badge { color: inherit; line-height: 0; }
+.pk-bell-pop { width: 440px; display: flex; flex-direction: column; gap: 8px; }
+.pk-bell-head { font-size: 16px; font-weight: 500; }
+.pk-bell-list { max-height: 420px; overflow-y: auto; margin: 0 -8px; }
+.pk-bell-note { padding: 16px; text-align: center; color: rgba(0, 0, 0, 0.45); }
+.pk-bell-item { display: flex; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: 8px; background: transparent; text-align: left; font: inherit; cursor: pointer; }
+.pk-bell-item:hover { background: #f2f4f7; }
+.pk-bell-ava { position: relative; flex: none; }
+.pk-bell-plat { position: absolute; right: -2px; bottom: -2px; display: inline-flex; border-radius: 50%; box-shadow: 0 0 0 2px #fff; background: #fff; }
+.pk-bell-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.pk-bell-top { display: flex; gap: 8px; align-items: baseline; }
+.pk-bell-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.pk-bell-time { flex: none; font-size: 12px; color: rgba(0, 0, 0, 0.45); }
+.pk-bell-sub, .pk-bell-page { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: rgba(0, 0, 0, 0.65); }
+.pk-bell-page { font-size: 12px; color: rgba(0, 0, 0, 0.45); }
+
+/* Cài đặt › Nhân viên: bảng vừa khung 1280px, thẻ kho và nút thao tác xuống dòng trong ô */
+.pk-staff-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pk-staff-tags .ant-tag { margin: 0; }
+.pk-staff-cell { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.pk-staff-cell .ant-tag { margin-inline-end: 0; }
+.pk-staff-cell .ant-btn { color: #667085; flex: none; }
+.pk-staff-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pk-staff-name > div { min-width: 0; }
+.pk-staff-name .nm { font-weight: 500; }
+.pk-staff-name .pk-set-row-desc { margin-top: 0; }
+.pk-staff-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.pk-staff-scope .ant-btn-link { padding-inline: 0; height: auto; }
+.pk-staff-more { padding: 0 6px; border-radius: 4px; background: #eef1f6; color: #475467; font-size: 11px; line-height: 18px; cursor: default; }
+.pk-access-pages { margin-top: 10px; max-height: 340px; overflow: auto; padding: 10px 12px; border: 1px solid #e4e7ec; border-radius: 8px; background: #f8fafc; }
+.pk-access-pages .ant-checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.pk-access-pages .ant-checkbox-wrapper { min-width: 0; align-items: center; }
+.pk-access-pages .ant-checkbox-wrapper > span:last-child { min-width: 0; }
+.pk-access-page { display: flex; align-items: center; gap: 6px; min-width: 0; }
+
+/* Bảng chọn trang: ô tìm, hàng tab ngang theo nền tảng, trang xếp hai cột */
+.pk-pp-pop .ant-popover-inner { padding: 12px; border-radius: 12px; }
+.pk-pp { display: flex; flex-direction: column; gap: 10px; width: min(780px, calc(100vw - 32px)); }
+.pk-pp-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid #eaecf0; }
+.pk-pp-tabs button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid #d0d5dd; border-radius: 8px; background: #fff; color: #344054; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.pk-pp-tabs button:hover { background: #f2f4f7; }
+.pk-pp-tabs button.on { border-color: #2563eb; background: #eef4ff; color: #1d4ed8; font-weight: 600; }
+.pk-pp-count { color: #667085; font-weight: 400; font-variant-numeric: tabular-nums; }
+.pk-pp-tabs button.on .pk-pp-count { color: #1d4ed8; }
+.pk-pp-picked { padding: 0 5px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 600; line-height: 16px; }
+.pk-pp-body { display: flex; flex-direction: column; gap: 12px; max-height: min(56vh, 520px); overflow-y: auto; }
+.pk-pp-group { margin: 0 0 4px; padding: 0 8px; }
+.pk-pp-group-label { display: inline-flex; align-items: center; gap: 6px; color: #344054; font-size: 13px; font-weight: 600; }
+.pk-pp-group-label .pk-pp-count { margin-left: 4px; font-size: 12px; }
+.pk-pp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+.pk-pp-item { display: flex; align-items: center; gap: 8px; min-width: 0; height: 40px; padding: 0 0 0 8px; border-radius: 8px; color: #1d2939; }
+.pk-pp-item.checked { background: #f5f8ff; }
+.pk-pp-open { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; height: 100%; padding: 0 8px 0 2px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.pk-pp-item:hover { background: #f2f4f7; }
+.pk-pp-item.on { background: #e3ecff; color: #1d4ed8; font-weight: 600; }
+.pk-pp-open:focus-visible, .pk-pp-tabs button:focus-visible { outline: 2px solid #105ce2; outline-offset: -2px; }
+.pk-pp-ava { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; color: #fff; font-size: 12px; font-weight: 600; }
+.pk-pp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-pp-empty { margin: 0; padding: 20px 8px; color: #667085; text-align: center; }
+.pk-pp-foot { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 8px 0; border-top: 1px solid #eaecf0; color: #344054; font-size: 14px; }
+.pk-pp-foot .pk-bot-muted { color: #667085; font-size: 13px; }
+
+.pk-waqr-sync { display: flex; flex-direction: column; gap: 6px; padding: 6px 0 10px; font-size: 13px; }
+.pk-waqr-sync-pull { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

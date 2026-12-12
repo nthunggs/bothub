@@ -1,0 +1,9 @@
+# Thêm khối này vào Caddyfile dùng chung trên bothub-vps (container caddy).
+# Ghi đè file giữ inode (cat new > Caddyfile) rồi reload, hoặc tạo lại container vào buổi tối.
+bot.example.com {
+	import access_log
+	import security_headers
+	header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+	encode gzip
+	reverse_proxy bot-cs-server:3410
+}

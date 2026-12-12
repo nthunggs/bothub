@@ -1,0 +1,8 @@
+/* Quy tắc ghi nhận doanh số Up AOV: mỗi quy tắc một dòng, tên quy tắc bên trái, nội dung bên phải; khung hẹp thì xếp chồng */
+.pk-upaov-rules { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.pk-upaov-rules > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 16px; }
+.pk-upaov-rules dt { color: #1d2939; font-size: 14px; font-weight: 600; line-height: 22px; }
+.pk-upaov-rules dd { margin: 0; color: #475467; font-size: 14px; line-height: 22px; }
+.pk-upaov-rules.compact { gap: 8px; max-width: 340px; }
+.pk-upaov-rules.compact > div { grid-template-columns: 1fr; gap: 0; }
+.pk-upaov-rules.compact dt, .pk-upaov-rules.compact dd { font-size: 12px; line-height: 18px; }

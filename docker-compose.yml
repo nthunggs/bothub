@@ -1,0 +1,113 @@
+services:
+  bot-cs-db:
+    image: postgres:16-alpine
+    container_name: bot-cs-db
+    restart: unless-stopped
+    # Trần RAM đặt qua BOTCS_DB_MEM trong .env trên máy chủ (đổi xong chạy docker compose up -d để áp dụng; cơ sở dữ liệu ngắt khoảng 10 giây)
+    mem_limit: ${BOTCS_DB_MEM:-256m}
+    environment:
+      POSTGRES_DB: botcs
+      POSTGRES_USER: botcs
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - ./data/pg:/var/lib/postgresql/data
+    networks:
+      - internal
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  bot-cs-server:
+    build: .
+    container_name: bot-cs-server
+    restart: unless-stopped
+    command: ["node", "dist/server/index.js"]
+    mem_limit: 320m   # nhận ảnh, tệp nhân viên gửi: thân tới 30 MB nằm trong bộ nhớ lúc xử lý, cộng bản đọc của từng tệp
+    pids_limit: 128
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3410
+    # docker ps hiện healthy/unhealthy: máy chủ treo (còn chạy mà không trả lời) nhìn là thấy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3410/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on: [bot-cs-db]
+    volumes:
+      - bot-cs-uploads:/app/data/uploads   # ảnh, tệp nhân viên gửi trong hội thoại
+    networks:
+      - internal
+      - proxy
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  bot-cs-worker:
+    build: .
+    container_name: bot-cs-worker
+    restart: unless-stopped
+    command: ["node", "dist/worker/index.js"]
+    stop_grace_period: 30s   # worker chờ tối đa 20 giây cho lần gửi đang dở (luật bình luận, gửi hàng loạt) trước khi thoát
+    mem_limit: 192m
+    pids_limit: 128
+    env_file: .env
+    environment:
+      WATCH_SERVER_URL: http://bot-cs-server:3410/healthz   # worker canh máy chủ, hỏng 3 lần liền thì báo Lark (cần LARK_ALERT_OPEN_ID hoặc LARK_ALERT_WEBHOOK)
+    depends_on: [bot-cs-db]
+    volumes:
+      - bot-cs-uploads:/app/data/uploads:ro   # đọc ảnh của tin gửi hàng loạt khi gửi qua Meta (chỉ đọc, server mới ghi)
+    networks:
+      - internal
+      - proxy   # để gọi 9router nội bộ nếu bật
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  # WhatsApp quét mã QR (thiết bị liên kết, không chính thức). Chạy riêng để cài botHub (server, worker) KHÔNG làm rớt phiên WhatsApp:
+  # container này chỉ dựng lại và khởi động lại khi mã trong wa-bridge/ hoặc cấu hình ở đây đổi. Phiên đăng nhập nằm ở volume bot-cs-wa-data, mã hoá bằng khoá dẫn xuất từ ENCRYPTION_KEY.
+  bot-cs-wa:
+    build: ./wa-bridge
+    container_name: bot-cs-wa
+    restart: unless-stopped
+    mem_limit: 256m
+    pids_limit: 128
+    # Không dùng env_file: dịch vụ này không cần và không được thấy các khoá khác trong .env
+    environment:
+      PORT: 3420
+      WA_DATA_DIR: /data
+      WA_MASTER_KEY: ${ENCRYPTION_KEY:?thiếu ENCRYPTION_KEY trong .env}
+      BOT_URL: http://bot-cs-server:3410
+      FILE_ORIGINS: ${APP_ORIGIN:-}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3420/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    volumes:
+      - bot-cs-wa-data:/data
+    networks:
+      - internal
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+secrets:
+  db_password:
+    file: ./data/db_password.txt
+
+networks:
+  internal: {}
+  proxy:
+    # Mạng Docker của reverse proxy (Caddy) đang chạy trên máy chủ: đặt tên thật ở biến PROXY_NETWORK trong .env
+    name: ${PROXY_NETWORK:-caddy_internal}
+    external: true
+
+volumes:
+  bot-cs-uploads: {}
+  bot-cs-wa-data: {}

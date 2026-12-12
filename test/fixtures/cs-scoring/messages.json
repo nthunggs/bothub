@@ -1,0 +1,812 @@
+[
+ {
+  "conversation_id": "C023",
+  "shop": "TikTok Sample Plus",
+  "platform": "tiktok",
+  "customer_id": "KH023",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-07T20:55:26+07:00"
+ },
+ {
+  "conversation_id": "C009",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH009",
+  "sender": "customer",
+  "staff": "",
+  "text": "Còn hàng không shop?",
+  "at": "2026-12-02T09:29:52.000+00"
+ },
+ {
+  "conversation_id": "C022",
+  "shop": "TikTok Sample Plus",
+  "platform": "tiktok",
+  "customer_id": "KH022",
+  "sender": "staff",
+  "staff": "Hằng",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-03T15:11:20+07:00"
+ },
+ {
+  "conversation_id": "C001",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH001",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-01T08:14:53+07:00"
+ },
+ {
+  "conversation_id": "C002",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH002",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-02T02:17:21Z"
+ },
+ {
+  "conversation_id": "C010",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH010",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-03T18:45:47+07:00"
+ },
+ {
+  "conversation_id": "C013",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH013",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-06T08:52:00+07:00"
+ },
+ {
+  "conversation_id": "C005",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH005",
+  "sender": "customer",
+  "staff": "",
+  "text": "Còn hàng không shop?",
+  "at": "2026-12-05T05:53:59Z"
+ },
+ {
+  "conversation_id": "C028",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH028",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-03T06:00:58+07:00"
+ },
+ {
+  "conversation_id": "C020",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH020",
+  "sender": "customer",
+  "staff": "",
+  "text": "Ok cảm ơn",
+  "at": "2026-12-06T14:05:07+07:00"
+ },
+ {
+  "conversation_id": "C012",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH012",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-05T12:42:07.000+00"
+ },
+ {
+  "conversation_id": "C008",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH008",
+  "sender": "customer",
+  "staff": "",
+  "text": "Còn hàng không shop?",
+  "at": "2026-12-01T08:53:45Z"
+ },
+ {
+  "conversation_id": "C005",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH005",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-05T05:53:39Z"
+ },
+ {
+  "conversation_id": "C009",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH009",
+  "sender": "customer",
+  "staff": "",
+  "text": "Ship về 12 đường Lê Lợi, phường 3 được không",
+  "at": "2026-12-02T09:30:12.000+00"
+ },
+ {
+  "conversation_id": "C008",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH008",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-01T09:00:43Z"
+ },
+ {
+  "conversation_id": "C006",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH006",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-06T06:13:40.000+00"
+ },
+ {
+  "conversation_id": "C021",
+  "shop": "TikTok Sample Plus",
+  "platform": "tiktok",
+  "customer_id": "KH021",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-01T09:00:17+07:00"
+ },
+ {
+  "conversation_id": "C013",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH013",
+  "sender": "bot",
+  "staff": "",
+  "text": "Dạ em là bot",
+  "at": "2026-12-06T08:39:41+07:00"
+ },
+ {
+  "conversation_id": "C018",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH018",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-04T10:00:55+07:00"
+ },
+ {
+  "conversation_id": "C019",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH019",
+  "sender": "staff",
+  "staff": "Minh",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-05T11:07:45+07:00"
+ },
+ {
+  "conversation_id": "C008",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH008",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-01T08:53:25Z"
+ },
+ {
+  "conversation_id": "C006",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH006",
+  "sender": "customer",
+  "staff": "",
+  "text": "Còn hàng không shop?",
+  "at": "2026-12-06T06:07:10.000+00"
+ },
+ {
+  "conversation_id": "C025",
+  "shop": "Shopee Sample Plus",
+  "platform": "shopee",
+  "customer_id": "KH025",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-05T12:00:52+07:00"
+ },
+ {
+  "conversation_id": "C023",
+  "shop": "TikTok Sample Plus",
+  "platform": "tiktok",
+  "customer_id": "KH023",
+  "sender": "staff",
+  "staff": "Hằng",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-07T21:26:20+07:00"
+ },
+ {
+  "conversation_id": "C001",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH001",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-01T08:09:09+07:00"
+ },
+ {
+  "conversation_id": "C014",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH014",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-07T02:31:09Z"
+ },
+ {
+  "conversation_id": "C020",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH020",
+  "sender": "staff",
+  "staff": "Minh",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-06T14:13:54+07:00"
+ },
+ {
+  "conversation_id": "C014",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH014",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-07T02:34:01Z"
+ },
+ {
+  "conversation_id": "C024",
+  "shop": "Shopee Sample Plus",
+  "platform": "shopee",
+  "customer_id": "KH024",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-02T10:00:14+07:00"
+ },
+ {
+  "conversation_id": "C002",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH002",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-02T02:12:04Z"
+ },
+ {
+  "conversation_id": "C004",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH004",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-04T11:22:21+07:00"
+ },
+ {
+  "conversation_id": "C020",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH020",
+  "sender": "staff",
+  "staff": "Minh",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-06T14:04:07+07:00"
+ },
+ {
+  "conversation_id": "C029",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH029",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Trả lời sang kỳ",
+  "at": "2026-12-01T00:05:00+07:00"
+ },
+ {
+  "conversation_id": "C019",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH019",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-05T11:00:13+07:00"
+ },
+ {
+  "conversation_id": "C024",
+  "shop": "Shopee Sample Plus",
+  "platform": "shopee",
+  "customer_id": "KH024",
+  "sender": "staff",
+  "staff": "",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-02T10:16:10+07:00"
+ },
+ {
+  "conversation_id": "C018",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH018",
+  "sender": "staff",
+  "staff": "Minh",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-04T11:01:06+07:00"
+ },
+ {
+  "conversation_id": "C017",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH017",
+  "sender": "customer",
+  "staff": "",
+  "text": "Ok cảm ơn",
+  "at": "2026-12-04T09:07:25+07:00"
+ },
+ {
+  "conversation_id": "C017",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH017",
+  "sender": "staff",
+  "staff": "Minh",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-04T09:12:55+07:00"
+ },
+ {
+  "conversation_id": "C006",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH006",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-06T06:06:50.000+00"
+ },
+ {
+  "conversation_id": "C015",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH015",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-02T21:30:24+07:00"
+ },
+ {
+  "conversation_id": "C007",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH007",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-07T15:08:13+07:00"
+ },
+ {
+  "conversation_id": "C001",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH001",
+  "sender": "bot",
+  "staff": "",
+  "text": "Dạ em là bot",
+  "at": "2026-12-01T08:09:39+07:00"
+ },
+ {
+  "conversation_id": "C017",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH017",
+  "sender": "staff",
+  "staff": "Minh",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-04T09:06:25+07:00"
+ },
+ {
+  "conversation_id": "C012",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH012",
+  "sender": "customer",
+  "staff": "",
+  "text": "Còn hàng không shop?",
+  "at": "2026-12-05T12:11:22.000+00"
+ },
+ {
+  "conversation_id": "C009",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH009",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-02T09:29:32.000+00"
+ },
+ {
+  "conversation_id": "C026",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH026",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-06T09:00:37+07:00"
+ },
+ {
+  "conversation_id": "C020",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH020",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-06T14:00:11+07:00"
+ },
+ {
+  "conversation_id": "C014",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH014",
+  "sender": "customer",
+  "staff": "",
+  "text": "Còn hàng không shop?",
+  "at": "2026-12-07T02:31:29Z"
+ },
+ {
+  "conversation_id": "C017",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH017",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-04T09:00:43+07:00"
+ },
+ {
+  "conversation_id": "C016",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH016",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-03T23:40:59+07:00"
+ },
+ {
+  "conversation_id": "C016",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "zalo",
+  "customer_id": "KH016",
+  "sender": "staff",
+  "staff": "Minh",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-04T08:01:19+07:00"
+ },
+ {
+  "conversation_id": "C005",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH005",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-05T05:59:11Z"
+ },
+ {
+  "conversation_id": "C006",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH006",
+  "sender": "customer",
+  "staff": "",
+  "text": "Ship về 12 đường Lê Lợi, phường 3 được không",
+  "at": "2026-12-06T06:07:30.000+00"
+ },
+ {
+  "conversation_id": "C002",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH002",
+  "sender": "customer",
+  "staff": "",
+  "text": "Còn hàng không shop?",
+  "at": "2026-12-02T02:12:24Z"
+ },
+ {
+  "conversation_id": "C011",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH011",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-04T11:53:34Z"
+ },
+ {
+  "conversation_id": "C025",
+  "shop": "Shopee Sample Plus",
+  "platform": "shopee",
+  "customer_id": "KH025",
+  "sender": "staff",
+  "staff": "",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-05T12:02:26+07:00"
+ },
+ {
+  "conversation_id": "C009",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH009",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-02T09:33:05.000+00"
+ },
+ {
+  "conversation_id": "C003",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH003",
+  "sender": "customer",
+  "staff": "",
+  "text": "Ship về 12 đường Lê Lợi, phường 3 được không",
+  "at": "2026-12-03T03:59:54.000+00"
+ },
+ {
+  "conversation_id": "C015",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH015",
+  "sender": "staff",
+  "staff": "Minh",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-02T22:11:04+07:00"
+ },
+ {
+  "conversation_id": "C011",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH011",
+  "sender": "customer",
+  "staff": "",
+  "text": "Còn hàng không shop?",
+  "at": "2026-12-04T11:46:39Z"
+ },
+ {
+  "conversation_id": "C007",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH007",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-07T14:55:38+07:00"
+ },
+ {
+  "conversation_id": "C005",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH005",
+  "sender": "bot",
+  "staff": "",
+  "text": "Dạ em là bot",
+  "at": "2026-12-05T05:54:29Z"
+ },
+ {
+  "conversation_id": "C004",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH004",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-04T11:20:52+07:00"
+ },
+ {
+  "conversation_id": "C027",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH027",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-07T18:00:34+07:00"
+ },
+ {
+  "conversation_id": "C012",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH012",
+  "sender": "customer",
+  "staff": "",
+  "text": "Ship về 12 đường Lê Lợi, phường 3 được không",
+  "at": "2026-12-05T12:11:42.000+00"
+ },
+ {
+  "conversation_id": "C009",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH009",
+  "sender": "bot",
+  "staff": "",
+  "text": "Dạ em là bot",
+  "at": "2026-12-02T09:30:42.000+00"
+ },
+ {
+  "conversation_id": "C003",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH003",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-03T03:59:14.000+00"
+ },
+ {
+  "conversation_id": "C031",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH031",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Gửi khuyến mãi",
+  "at": "2026-12-04T09:00:00+07:00"
+ },
+ {
+  "conversation_id": "C003",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH003",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-03T04:02:02.000+00"
+ },
+ {
+  "conversation_id": "C026",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH026",
+  "sender": "bot",
+  "staff": "",
+  "text": "Dạ em là bot",
+  "at": "2026-12-06T09:01:07+07:00"
+ },
+ {
+  "conversation_id": "C021",
+  "shop": "TikTok Sample Plus",
+  "platform": "tiktok",
+  "customer_id": "KH021",
+  "sender": "staff",
+  "staff": "Hằng",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-01T09:02:58+07:00"
+ },
+ {
+  "conversation_id": "C029",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH029",
+  "sender": "customer",
+  "staff": "",
+  "text": "Tin hôm trước",
+  "at": "2026-11-30T23:59:00+07:00"
+ },
+ {
+  "conversation_id": "C012",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH012",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-05T12:11:02.000+00"
+ },
+ {
+  "conversation_id": "C026",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH026",
+  "sender": "staff",
+  "staff": "Lan",
+  "text": "Dạ anh/chị, em tư vấn ạ. Liên hệ info@sampleplus.vn",
+  "at": "2026-12-06T09:21:15+07:00"
+ },
+ {
+  "conversation_id": "C003",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH003",
+  "sender": "customer",
+  "staff": "",
+  "text": "Còn hàng không shop?",
+  "at": "2026-12-03T03:59:34.000+00"
+ },
+ {
+  "conversation_id": "C022",
+  "shop": "TikTok Sample Plus",
+  "platform": "tiktok",
+  "customer_id": "KH022",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-03T15:00:25+07:00"
+ },
+ {
+  "conversation_id": "C013",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH013",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-06T08:39:11+07:00"
+ },
+ {
+  "conversation_id": "C030",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH030",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cuối kỳ",
+  "at": "2026-12-07T23:50:00+07:00"
+ },
+ {
+  "conversation_id": "C011",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH011",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-04T11:46:19Z"
+ },
+ {
+  "conversation_id": "C030",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH030",
+  "sender": "staff",
+  "staff": "Minh",
+  "text": "Sang ngày 8",
+  "at": "2026-12-08T08:20:00+07:00"
+ },
+ {
+  "conversation_id": "C010",
+  "shop": "Gymplaza Xã Đàn",
+  "platform": "facebook",
+  "customer_id": "KH010",
+  "sender": "customer",
+  "staff": "",
+  "text": "Cho mình hỏi giá whey 0912 345 678 nhé",
+  "at": "2026-12-03T17:35:01+07:00"
+ }
+]

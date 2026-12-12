@@ -1,0 +1,105 @@
+/* Bảng điều khiển kiểu Pancake (do-pancake/dashboard.md): nền #ecedf4, khối giữa rộng 1144 cách thanh trên 39px gồm 3 khối trắng bo 8:
+   thanh tác vụ (tiêu đề, ô tìm, làm mới, Kết nối, Gộp trang), thanh lọc nền tảng cao 56, khung lưới thẻ trang 3 cột 349×84. */
+.pk-db { flex: 1; min-height: 0; overflow: auto; background: #ecedf4; }
+.pk-db-wrap { display: flex; flex-direction: column; width: 1144px; min-height: 100%; margin: 0 auto; padding: 39px 0 38px; }
+.pk-db-task { margin-bottom: 8px; padding: 16px 24px; background: #fff; border-radius: 8px; }
+.pk-db-title { margin: 0 0 8px; color: #000; font-size: 16px; font-weight: 500; line-height: 24px; }
+.pk-db-bar { display: flex; align-items: center; gap: 8px; }
+.pk-db-search.ant-input-affix-wrapper { width: 338px; height: 32px; padding: 5px 8px; border: 0; border-radius: 6px; background: #eaecf0; box-shadow: none; }
+.pk-db-search.ant-input-affix-wrapper .ant-input-prefix { margin-inline-end: 8px; color: #3a3a3c; }
+.pk-db-search.ant-input-affix-wrapper input { background: transparent; color: #1d2939; font-size: 14px; line-height: 20px; }
+.pk-db-bar .sp { flex: 1; }
+.pk-db-icon-btn.ant-btn { width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: #344054; }
+.pk-db-icon-btn.ant-btn:hover { background: #eaecf0; }
+.pk-db-btn.ant-btn { height: 32px; padding: 5px 12px; gap: 8px; border-radius: 8px; font-weight: 500; line-height: 22px; }
+
+/* Thanh lọc nền tảng: tab 162×40 cách 12, vạch ngăn 1px #d0d5dd cao 20 */
+.pk-db-filter { display: flex; align-items: center; gap: 12px; height: 56px; margin-bottom: 8px; padding: 8px 24px; overflow-x: auto; background: #fff; border-radius: 8px; }
+.pk-db-tab { position: relative; display: inline-flex; align-items: center; flex: none; width: 162px; height: 40px; padding: 8px 12px; border: 1px solid transparent; border-radius: 8px; background: #fff; color: #1d2939; font: inherit; font-size: 14px; font-weight: 500; line-height: 22px; text-align: left; cursor: pointer; }
+.pk-db-tab + .pk-db-tab::before { content: ''; position: absolute; left: -7px; top: 10px; width: 1px; height: 20px; background: #d0d5dd; }
+.pk-db-tab:hover { background: #f2f4f7; }
+.pk-db-tab.on { background: #d2ebff; color: #000; }
+.pk-db-tab-ico { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; margin-right: 8px; border-radius: 4px; box-shadow: 0 2px 4px -2px rgba(24, 39, 75, 0.12), 0 4px 4px -2px rgba(24, 39, 75, 0.08); }
+.pk-db-tab-ico.all { background: #fff; color: #475467; }
+.pk-db-tab-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-db-tab .n { flex: none; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 100px; background: #dde1e7; color: #667085; font-size: 12px; font-weight: 400; line-height: 16px; text-align: center; }
+.pk-db-tab.on .n { background: #1890ff; color: #fff; }
+
+/* Khung lưới thẻ trang */
+.pk-db-panel { flex: 1; padding: 24px; background: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04), 0 0 2px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.04); }
+.pk-db-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 24px; }
+.pk-db-page { position: relative; display: flex; align-items: center; gap: 16px; min-width: 0; height: 84px; padding: 8px; border: 1px solid #d9dbea; border-radius: 8px; background: #fff; text-align: left; font: inherit; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; }
+.pk-db-page:hover, .pk-db-page:focus-visible { border-color: #40a9ff; box-shadow: 0 6px 14px -6px rgba(24, 39, 75, 0.12), 0 10px 32px -4px rgba(24, 39, 75, 0.1); outline: 0; }
+.pk-db-avatar { flex: none; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; width: 64px; height: 64px; border-radius: 6px; color: #fff; font-size: 24px; font-weight: 500; }
+.pk-db-info { min-width: 0; flex: 1; padding-right: 56px; }
+.pk-db-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(0, 0, 0, 0.85); font-size: 14px; font-weight: 500; line-height: 22px; }
+.pk-db-sub { display: flex; align-items: center; margin-top: 4px; color: #667085; font-size: 12px; line-height: 20px; }
+.pk-db-sub .plogo { margin-right: 8px; border-radius: 2px !important; box-shadow: 0 2px 4px -2px rgba(24, 39, 75, 0.12), 0 4px 4px -2px rgba(24, 39, 75, 0.08); }
+.pk-db-code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Số chưa đọc: viên cam 16px góc phải trên (chỗ huy hiệu cam của Pancake); rê chuột thì nhường chỗ cho 2 nút tròn */
+.pk-db-unread { position: absolute; right: 8px; top: 8px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #f79009; color: #fff; font-size: 11px; font-weight: 500; line-height: 16px; text-align: center; }
+.pk-db-page:hover .pk-db-unread { display: none; }
+.pk-db-acts { position: absolute; right: 0; top: 9px; display: none; }
+.pk-db-page:hover .pk-db-acts, .pk-db-page:focus-within .pk-db-acts { display: flex; }
+.pk-db-act { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-right: 8px; padding: 0; border: 0; border-radius: 50%; background: #f5f5f5; color: #c7c9d9; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02); cursor: pointer; }
+.pk-db-act:hover { color: #667085; }
+.pk-db-act.on { color: #105ce2; }
+.pk-db-pinned { position: absolute; left: -5px; top: -5px; color: #105ce2; }
+.pk-db-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+.pk-db-hint { color: #667085; font-size: 12px; }
+
+/* Hộp "Chế độ gộp trang": 926 rộng, bo 16, đầu #f2f4f7, tab nhóm kiểu tab trình duyệt, lưới 3 cột 275 cách 26 */
+.pk-db-mask { background: rgba(71, 84, 103, 0.6) !important; }
+.pk-db-merge .ant-modal-content { padding: 0; overflow: hidden; border-radius: 16px; }
+.pk-db-merge .ant-modal-header { margin: 0; padding: 16px 24px 12px; background: #f2f4f7; }
+.pk-db-merge .ant-modal-title { color: rgba(0, 0, 0, 0.85); font-size: 16px; font-weight: 500; line-height: 24px; }
+.pk-db-merge .ant-modal-close { top: 16px; inset-inline-end: 24px; width: 32px; height: 32px; color: #344054; }
+.pk-db-mtabs { display: flex; align-items: flex-end; height: 44px; padding: 0 24px 0 29px; background: #f2f4f7; }
+.pk-db-mtab { position: relative; display: inline-flex; align-items: center; gap: 8px; width: 160px; height: 44px; padding: 0 16px; border: 0; background: transparent; color: #434343; font: inherit; font-size: 14px; line-height: 20px; cursor: pointer; }
+.pk-db-mtab > .lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.pk-db-mtab:not(.on)::after { content: ''; position: absolute; right: 0; top: 10px; height: 24px; border-right: 1.5px solid #dde1e7; }
+.pk-db-mtab.on { background: #fff; border-radius: 10px 10px 0 0; }
+.pk-db-mtab .cnt { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 10px; background: #1677ff; color: #fff; font-size: 12px; line-height: 16px; text-align: center; }
+.pk-db-mtab .x { display: none; color: #667085; }
+.pk-db-mtab:hover .x { display: inline-flex; }
+.pk-db-mtabs .sp { flex: 1; }
+.pk-db-madd { align-self: center; display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #1d2939; cursor: pointer; }
+.pk-db-madd:hover { background: #dde1e7; }
+.pk-db-mfilter { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 50px; padding: 8px 24px; background: #fff; }
+.pk-db-mfilter .ant-checkbox-wrapper { color: rgba(0, 0, 0, 0.85); }
+.pk-db-msearch.ant-input-affix-wrapper { width: 307px; height: 32px; padding: 4px 11px; border: 0; border-radius: 6px; background: #eaecf0; box-shadow: none; }
+.pk-db-msearch.ant-input-affix-wrapper input { background: transparent; color: #1d2939; }
+.pk-db-mgrid { height: 472px; overflow: auto; padding: 16px 24px; background: #fff; }
+.pk-db-mgrid .pk-db-grid { grid-template-columns: repeat(3, 275px); gap: 16px 26px; }
+.pk-db-mgrid .pk-db-page { gap: 16px; padding: 8px 12px; border-radius: 12px; }
+.pk-db-mgrid .pk-db-page:hover { box-shadow: none; }
+.pk-db-mgrid .pk-db-page.sel { border-color: #d2ebff; background: #d2ebff; }
+.pk-db-mgrid .pk-db-avatar { border: 1px solid #fff; border-radius: 50%; }
+.pk-db-mgrid .pk-db-name { color: #1d2939; font-weight: 700; }
+.pk-db-mgrid .pk-db-sub { line-height: 16px; }
+.pk-db-mgrid .pk-db-info { padding-right: 16px; }
+.pk-db-mgrid .pk-db-unread { display: none; }
+.pk-db-tick { position: absolute; right: 8px; top: 8px; color: #105ce2; }
+.pk-db-mfoot { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 12px 24px; background: #fff; }
+.pk-db-mfoot .hint { display: inline-flex; align-items: center; gap: 6px; color: #667085; font-size: 12px; }
+.pk-db-mfoot kbd { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid #d0d5dd; border-radius: 4px; background: #fff; color: #475467; font: inherit; font-size: 11px; line-height: 18px; text-align: center; }
+.pk-db-enter.ant-btn { gap: 8px; border-color: #d2ebff; background: #d2ebff; color: #105ce2; font-weight: 500; }
+.pk-db-enter.ant-btn:not(:disabled):hover { border-color: #b9dcfb !important; background: #b9dcfb !important; color: #105ce2 !important; }
+.pk-db-mrename.ant-btn { margin-left: auto; }
+/* Chọn nhiều gian ngay trên Bảng điều khiển: ô tích hiện khi rê chuột, luôn hiện khi đã có gian được chọn */
+.pk-db-chk { position: absolute; right: 10px; bottom: 6px; display: none; line-height: 1; }
+.pk-db-page:hover .pk-db-chk, .pk-db-page:focus-within .pk-db-chk, .pk-db-grid.selmode .pk-db-chk { display: flex; }
+.pk-db-panel .pk-db-page.sel { border-color: #40a9ff; background: #f0f8ff; }
+.pk-db-selbar { position: sticky; bottom: 12px; z-index: 5; display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 16px; border: 1px solid #eaecf0; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(24, 39, 75, 0.14), 0 0 2px rgba(0, 0, 0, 0.08); }
+.pk-db-selbar .cnt { margin-right: 8px; color: #1d2939; font-weight: 500; }
+.pk-db-selbar .sp { flex: 1; }
+/* Tab nền tảng trong hộp gộp trang: hẹp hơn tab nhóm, cả dãy cuộn ngang khi dài */
+.pk-db-mtabs { overflow-x: auto; overflow-y: hidden; }
+.pk-db-mtab { flex: none; }
+.pk-db-mtab.plat { width: auto; max-width: 170px; padding: 0 12px; }
+.pk-db-mtab.plat .lb { flex: none; }
+.pk-db-mtab .plogo { margin-right: 0; }
+.pk-db-madd { flex: none; }
+.pk-db-mfoot .total { margin-left: auto; margin-right: 12px; color: #1d2939; font-size: 14px; }
+.pk-spin { animation: pk-db-rot 0.9s linear infinite; }
+@keyframes pk-db-rot { to { transform: rotate(360deg); } }

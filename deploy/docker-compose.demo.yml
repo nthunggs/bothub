@@ -1,0 +1,58 @@
+# Bản demo cho người duyệt app (TikTok, Meta): dữ liệu giả, gửi tin mô phỏng, không nối nền tảng nào.
+# Chạy trong thư mục riêng trên VPS (~/bot-cs-demo):  docker compose -p bot-cs-demo -f deploy/docker-compose.demo.yml up -d --build
+# .env.demo: DEMO_MODE=true, APP_ORIGIN=https://demo-bot.example.com, khoá riêng (không dùng chung với bản thật), KHÔNG có LARK_*, META_*, BRIDGE_*.
+services:
+  bot-cs-demo-db:
+    image: postgres:16-alpine
+    container_name: bot-cs-demo-db
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      POSTGRES_DB: botcs
+      POSTGRES_USER: botcs
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - ../data-demo/pg:/var/lib/postgresql/data
+    networks: [internal]
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+
+  bot-cs-demo-server:
+    build: ..
+    container_name: bot-cs-demo-server
+    restart: unless-stopped
+    command: ["node", "dist/server/index.js"]
+    mem_limit: 320m   # nhận ảnh, tệp nhân viên gửi: thân tới 30 MB nằm trong bộ nhớ lúc xử lý, cộng bản đọc của từng tệp
+    pids_limit: 128
+    env_file: ../.env.demo
+    environment: { HOST: 0.0.0.0, PORT: 3410 }
+    depends_on: [bot-cs-demo-db]
+    volumes:
+      - bot-cs-demo-uploads:/app/data/uploads   # ảnh, tệp gửi thử trên demo
+    networks: [internal, proxy]
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+
+  bot-cs-demo-worker:
+    build: ..
+    container_name: bot-cs-demo-worker
+    restart: unless-stopped
+    command: ["node", "dist/worker/index.js"]
+    mem_limit: 160m
+    pids_limit: 128
+    env_file: ../.env.demo
+    depends_on: [bot-cs-demo-db]
+    networks: [internal]
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+
+volumes:
+  bot-cs-demo-uploads: {}
+
+secrets:
+  db_password:
+    file: ../data-demo/db_password.txt
+
+networks:
+  internal: {}
+  proxy:
+    name: ${PROXY_NETWORK:-caddy_internal}
+    external: true

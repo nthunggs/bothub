@@ -1,0 +1,12 @@
+// Ô nhập có nhãn của trang đăng nhập (trang đăng nhập nằm ngoài khung PkShell nên giữ kiểu riêng). Các trang trong khung dùng pk/bot/bot-kit.
+import type { ReactNode } from 'react';
+
+export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <label className="field">
+      <span className="field-label">{label}</span>
+      {children}
+      {hint && <span className="field-hint">{hint}</span>}
+    </label>
+  );
+}

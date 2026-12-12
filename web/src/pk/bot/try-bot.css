@@ -1,0 +1,117 @@
+/* Thử bot (tiền tố pk-try-): thẻ trắng bo 8 trên nền #ecedf4 như khu Bot; bên trong dùng nền màu nhạt (xanh, lục, vàng, đỏ),
+   chữ #1d2939 / #344054, điểm nhấn #105ce2. Lưới 4px, không đổ màu chuyển, không bóng. */
+
+/* Màn Thử bot cần rộng hơn khung 1096 của khu Bot: chat bên trái, các bước bên phải */
+.pk-bot-main:has(> .pk-try) { max-width: 1360px; }
+.pk-try { display: flex; flex-direction: column; gap: 16px; }
+
+.pk-try-safe { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px; background: #dff5e8; color: #05603a; font-size: 13px; font-weight: 500; }
+
+/* Thiết lập lần thử */
+.pk-try-setup { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; padding: 16px 24px; border-radius: 8px; background: #fff; }
+.pk-try-field { display: flex; flex-direction: column; gap: 4px; }
+.pk-try-field > span:first-child { color: #475467; font-size: 12px; font-weight: 500; line-height: 16px; }
+
+/* Hai cột */
+.pk-try-grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; align-items: start; }
+.pk-try-card { display: flex; flex-direction: column; min-width: 0; padding: 16px 20px 20px; border-radius: 8px; background: #fff; }
+.pk-try-card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 32px; margin-bottom: 12px; }
+.pk-try-card-head > h3 { margin: 0; color: #1d2939; font-size: 16px; font-weight: 500; line-height: 24px; }
+.pk-try-card-head > :last-child:not(h3) { margin-left: auto; }
+.pk-try-head-note { color: #667085; font-size: 12px; line-height: 16px; }
+.pk-try-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 12px; background: #e8effc; color: #2d65c3; font-size: 12px; font-weight: 500; }
+.pk-try-hint { margin: -4px 0 12px; padding: 8px 12px; border-radius: 6px; background: #fff6e0; color: #93370d; font-size: 13px; line-height: 20px; }
+.pk-try-empty-note { margin: 0; padding: 12px; border-radius: 6px; background: #f1f4fa; color: #475467; font-size: 13px; line-height: 20px; }
+.pk-try-error { margin: 0; padding: 8px 12px; border-radius: 6px; background: #fde8e6; color: #b42318; }
+
+/* Hội thoại thử */
+.pk-try-chat-card { height: max(520px, calc(100vh - 272px)); }
+.pk-try-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; padding: 16px; border-radius: 8px; background: #e9eef8; }
+.pk-try-chat-empty { margin: auto; max-width: 440px; display: flex; flex-direction: column; gap: 8px; text-align: center; color: #475467; font-size: 13px; line-height: 20px; }
+.pk-try-chat-empty strong { color: #1d2939; font-size: 15px; font-weight: 500; }
+.pk-try-chat-empty p { margin: 0; }
+.pk-try-turn { display: flex; flex-direction: column; gap: 8px; }
+.pk-try-bubble { max-width: 76%; padding: 8px 12px; border-radius: 12px; line-height: 20px; white-space: pre-wrap; word-break: break-word; }
+.pk-try-bubble.customer { align-self: flex-end; border-bottom-right-radius: 4px; background: #105ce2; color: #fff; }
+.pk-try-bubble.bot { align-self: flex-start; display: flex; flex-direction: column; gap: 8px; border: 2px solid transparent; border-bottom-left-radius: 4px; background: #fff; color: #1d2939; cursor: pointer; }
+.pk-try-bubble.bot:hover { border-color: #b9cdf5; }
+.pk-try-bubble.bot:focus-visible { outline: 2px solid #105ce2; outline-offset: 2px; }
+.pk-try-bubble.bot.on { border-color: #105ce2; }
+.pk-try-bubble.bot.pending { color: #667085; cursor: default; }
+.pk-try-bubble.error { align-self: flex-start; background: #fde8e6; color: #b42318; }
+.pk-try-bubble-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #667085; font-size: 12px; line-height: 16px; white-space: normal; }
+.pk-try-flag { padding: 0 6px; border-radius: 4px; background: #fff0c7; color: #93370d; font-weight: 500; }
+
+/* Câu hỏi mẫu và ô gõ */
+.pk-try-quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0 8px; }
+.pk-try-quick-item { flex: none; height: 28px; padding: 0 12px; border: 1px solid #c9d6f1; border-radius: 14px; background: #f1f5fd; color: #2d65c3; font: inherit; font-size: 13px; cursor: pointer; }
+.pk-try-quick-item:hover:not(:disabled) { background: #e3ecfc; border-color: #9fb8ec; }
+.pk-try-quick-item:focus-visible { outline: 2px solid #105ce2; outline-offset: 1px; }
+.pk-try-quick-item:disabled { opacity: 0.5; cursor: not-allowed; }
+.pk-try-input { display: flex; align-items: flex-end; gap: 8px; }
+.pk-try-input .ant-input { padding-top: 8px; padding-bottom: 8px; }
+.pk-try-input .ant-btn { height: 40px; }
+.pk-try-bubble-img { display: block; max-width: 180px; max-height: 140px; margin-bottom: 6px; border-radius: 6px; }
+.pk-try-bubble-card { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 13px; opacity: 0.9; }
+.pk-try-attach { display: flex; align-items: center; gap: 10px; padding: 8px 0 0; color: #475467; font-size: 13px; }
+.pk-try-attach img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid #d0d5dd; }
+.pk-try-attach span { flex: 1; min-width: 0; }
+.pk-try-question-card { display: block; margin-top: 4px; font-size: 12px; font-style: normal; color: #475467; }
+.pk-try-picker { display: flex; flex-direction: column; gap: 4px; max-height: 360px; margin-top: 12px; overflow-y: auto; }
+.pk-try-picker-item { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid #e4e7ec; border-radius: 6px; background: #fff; text-align: left; font: inherit; cursor: pointer; }
+.pk-try-picker-item:hover { background: #f1f5fd; border-color: #c9d6f1; }
+.pk-try-picker-item:focus-visible { outline: 2px solid #105ce2; outline-offset: 1px; }
+.pk-try-picker-title { color: #1d2939; line-height: 20px; }
+.pk-try-picker-meta { color: #667085; font-size: 12px; }
+
+/* Bot đã làm gì */
+.pk-try-side { position: sticky; top: 0; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.pk-try-side > .pk-try-card:first-child { max-height: calc(100vh - 160px); }
+.pk-try-side-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-right: -8px; padding-right: 8px; }
+.pk-try-pager { display: inline-flex; align-items: center; gap: 4px; color: #475467; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pk-try-question { margin: 0; padding: 8px 12px; border-left: 3px solid #105ce2; border-radius: 0 6px 6px 0; background: #eef3fd; color: #1d2939; white-space: pre-wrap; word-break: break-word; }
+.pk-try-question > span { display: block; color: #475467; font-size: 12px; line-height: 16px; }
+.pk-try-outcome { display: flex; flex-direction: column; gap: 8px; }
+.pk-try-route { align-self: flex-start; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 500; line-height: 16px; }
+.pk-try-route.is-ok { background: #dff5e8; color: #05603a; }
+.pk-try-route.is-info { background: #e3ecfc; color: #1d4fb0; }
+.pk-try-route.is-warn { background: #fff0c7; color: #93370d; }
+.pk-try-route.is-bad { background: #fde8e6; color: #b42318; }
+.pk-try-route.is-idle { background: #eaecf0; color: #475467; }
+.pk-try-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.pk-try-metrics > div { padding: 8px 12px; border-radius: 6px; background: #f1f4fa; }
+.pk-try-metrics dt { color: #667085; font-size: 12px; line-height: 16px; }
+.pk-try-metrics dd { margin: 0; color: #1d2939; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pk-try-metrics-note { grid-column: 1 / -1; margin: 0; color: #667085; font-size: 12px; }
+
+/* Các bước: mỗi bước một dòng có biểu tượng màu theo kết quả, nối bằng đường dọc */
+.pk-try-trace { display: flex; flex-direction: column; gap: 12px; }
+.pk-try-flow { position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.pk-try-flow > li { position: relative; display: flex; gap: 12px; padding: 6px 8px 6px 4px; border-radius: 6px; }
+.pk-try-flow > li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 34px; bottom: -6px; width: 2px; background: #dde3ee; }
+.pk-try-flow-icon { flex: none; position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 14px; }
+.pk-try-flow-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 4px; color: #344054; font-size: 13px; line-height: 20px; word-break: break-word; }
+.pk-try-flow-body > strong { color: #1d2939; font-size: 14px; font-weight: 500; }
+.pk-try-flow > li.is-ok .pk-try-flow-icon { background: #dff5e8; color: #067647; }
+.pk-try-flow > li.is-info .pk-try-flow-icon { background: #e3ecfc; color: #105ce2; }
+.pk-try-flow > li.is-warn .pk-try-flow-icon { background: #fff0c7; color: #b54708; }
+.pk-try-flow > li.is-warn { background: #fffaeb; }
+.pk-try-flow > li.is-bad .pk-try-flow-icon { background: #fde8e6; color: #d92d20; }
+.pk-try-flow > li.is-bad { background: #fef3f2; }
+.pk-try-flow > li.is-idle .pk-try-flow-icon { background: #eaecf0; color: #667085; }
+.pk-try-flow > li.is-idle .pk-try-flow-body > strong { color: #475467; font-weight: 400; }
+.pk-try-log { border-radius: 6px; background: #f1f4fa; }
+.pk-try-log > summary { padding: 8px 12px; color: #475467; font-size: 13px; cursor: pointer; }
+.pk-try-log > summary:focus-visible { outline: 2px solid #105ce2; outline-offset: -2px; border-radius: 6px; }
+.pk-try-log > ol { margin: 0; padding: 0 12px 12px 32px; color: #344054; font-size: 13px; line-height: 20px; }
+
+/* Giỏ và đơn nháp */
+.pk-try-cart { display: flex; flex-direction: column; gap: 12px; }
+.pk-try-cart ul { margin: 0; padding: 0; list-style: none; border-radius: 6px; background: #f1f4fa; }
+.pk-try-cart li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #dde3ee; color: #344054; font-variant-numeric: tabular-nums; }
+.pk-try-cart li:last-child { border-bottom: 0; }
+.pk-try-cart li em { color: #667085; font-style: normal; }
+.pk-try-cart li.total { color: #1d2939; font-weight: 500; }
+.pk-try-draft { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-left: 3px solid #12b76a; border-radius: 0 6px 6px 0; background: #ecfaf2; color: #344054; font-size: 13px; line-height: 20px; }
+.pk-try-draft > strong { color: #1d2939; font-size: 14px; font-weight: 500; }
+.pk-try-head-end { display: inline-flex; align-items: center; gap: 8px; }

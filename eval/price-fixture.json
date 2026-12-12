@@ -1,0 +1,7 @@
+[
+  { "sku": "GS-5-VAN", "name": "Whey Gold Standard 5lbs - Vani", "price_vnd": 1650000, "stock": 12 },
+  { "sku": "GS-5-CHO", "name": "Whey Gold Standard 5lbs - Chocolate", "price_vnd": 1650000, "stock": 3 },
+  { "sku": "GS-2-VAN", "name": "Whey Gold Standard 2lbs - Vani", "price_vnd": 850000, "stock": 8 },
+  { "sku": "CR-300", "name": "Creatine Monohydrate 300g", "price_vnd": 450000, "stock": 20 },
+  { "sku": "BCAA-30", "name": "BCAA 2:1:1 30 lần dùng - Cam", "price_vnd": 520000, "stock": 0 }
+]

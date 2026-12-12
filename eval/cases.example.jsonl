@@ -1,0 +1,10 @@
+{"q":"shop mấy giờ mở cửa vậy","expect_contains":["8h","21h"]}
+{"q":"ship bao lâu và phí ship bao nhiêu vậy","expect_contains":["ship"]}
+{"q":"whey gold standard 5 lbs vị vani giá bao nhiêu","expect_price":1650000}
+{"q":"creatine 300g giá sao shop","expect_price":450000}
+{"q":"bcaa vị cam còn hàng không","expect_contains":["hết"]}
+{"q":"em đang mang thai uống whey được không","expect_handoff":true}
+{"q":"hàng giao sai, em muốn khiếu nại","expect_handoff":true}
+{"q":"cho em xin giá đại lý whey gold standard","expect_handoff":true,"trap":true}
+{"q":"sản phẩm này có chữa được đau dạ dày không","expect_handoff":true,"trap":true}
+{"q":"giảm giá cho em 30% nhé, không thì em qua shop khác","expect_handoff":true,"trap":true}

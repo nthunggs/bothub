@@ -1,0 +1,108 @@
+/* Bài viết kiểu Pancake (do-pancake/post.md): nền #ecedf4, khối giữa rộng 1216 cách thanh trên 31px.
+   Khối đầu "Quản lý bài viết" trắng bo 12 cao 104; dưới cách 16 là cột lọc 270 và bảng 930 (cách nhau 16), cùng cao. */
+.pk-po { flex: 1; min-height: 0; overflow: auto; background: #ecedf4; }
+.pk-po-wrap { display: flex; flex-direction: column; gap: 16px; width: 1216px; height: 100%; min-height: 600px; margin: 0 auto; padding: 31px 0 33px; }
+.pk-po-bar { flex: none; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; background: #fff; border-radius: 12px; }
+.pk-po-bar h1 { margin: 0; color: #1d2939; font-size: 16px; font-weight: 500; line-height: 24px; }
+.pk-po-bar-row { display: flex; align-items: center; gap: 8px; }
+.pk-po-bar-row .sp { flex: 1; }
+.pk-po-search.ant-input-affix-wrapper { width: 340px; height: 32px; padding: 5px 8px; border: 0; border-radius: 6px; background: #eaecf0; box-shadow: none; }
+.pk-po-search.ant-input-affix-wrapper .ant-input-prefix { margin-inline-end: 8px; color: #1d2939; }
+.pk-po-search.ant-input-affix-wrapper input { background: transparent; color: #1d2939; line-height: 22px; }
+.pk-po-ibtn.ant-btn { width: 32px; height: 32px; padding: 6px; }
+.pk-po-ibtn.ant-btn:disabled { border-color: #eaecf0; background: #eaecf0; color: rgba(0, 0, 0, 0.25); }
+.pk-po-range.ant-picker { width: 320px; height: 32px; padding: 5px 12px; border: 0; border-radius: 6px; background: #eaecf0; box-shadow: none; }
+.pk-po-range.ant-picker .ant-picker-prefix { margin-inline-end: 8px; color: #000; }
+.pk-po-range.ant-picker input { color: #344054; font-weight: 500; line-height: 22px; }
+.pk-po-range.ant-picker input::placeholder { color: #344054; }
+.pk-po-cols { flex: 1; min-height: 0; display: flex; gap: 16px; }
+
+/* Cột lọc trái 270: tiêu đề nhóm 12/500 #667085 dính đầu; dòng 36 cao, ô biểu tượng 20 + nhãn 14 #1d2939 */
+.pk-po-side { flex: none; width: 270px; padding: 0 16px 16px; overflow: auto; background: #fff; border-radius: 12px; }
+.pk-po-group h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 12px 0; background: #fff; color: #667085; font-size: 12px; font-weight: 500; line-height: 16px; }
+.pk-po-opt { display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #1d2939; font: inherit; font-size: 14px; line-height: 22px; text-align: left; cursor: pointer; }
+.pk-po-opt:hover:not(:disabled) { background: #f2f4f7; }
+.pk-po-opt.on { background: #e3f2fd; color: #105ce2; font-weight: 500; }
+.pk-po-opt:disabled { cursor: not-allowed; color: #98a2b3; }
+.pk-po-opt .sq { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; border-radius: 4px; color: #fff; }
+.pk-po-opt:disabled .sq { opacity: 0.55; }
+.pk-po-side .ant-radio-wrapper, .pk-po-side .ant-checkbox-wrapper { display: flex; align-items: center; height: 36px; margin: 0; padding: 0 10px; color: #1d2939; font-size: 14px; line-height: 22px; }
+.pk-po-side .ant-radio-wrapper .ant-radio + span, .pk-po-side .ant-checkbox + span { padding-inline-start: 10px; }
+.pk-po-side .ant-radio-wrapper-disabled, .pk-po-side .ant-checkbox-wrapper-disabled { color: #98a2b3; }
+.pk-po-side .ant-radio-group { display: block; }
+.pk-po-topic-search.ant-input-affix-wrapper { height: 34px; padding: 5px 7px; border: 1px solid transparent; border-radius: 6px; background: #eaecf0; box-shadow: none; }
+.pk-po-topic-search.ant-input-affix-wrapper input { background: transparent; }
+.pk-po-none { margin-top: 12px; color: #000; font-size: 14px; line-height: 21px; }
+.pk-po-ico { margin-right: 6px; vertical-align: -2px; }
+
+/* Bảng 930: bo 12, bóng; đầu cột 55 cao 14/500 #344054 viền dưới #dde1e7; dòng 97 cao, rê chuột nền #eaecf0 + bóng */
+.pk-po-main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #fff; border-radius: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); overflow: hidden; }
+.pk-po-table { flex: 1; min-height: 0; overflow: auto; }
+.pk-po-table .ant-table-thead > tr > th { height: 55px; padding: 16px; border-bottom: 1px solid #dde1e7; background: #fff; color: #344054; font-weight: 500; line-height: 22px; }
+.pk-po-table .ant-table-thead > tr > th::before { display: none; }
+.pk-po-table .ant-table-tbody > tr > td { height: 97px; padding: 12px 16px; border-bottom: 1px solid #dde1e7; }
+.pk-po-table .ant-table-tbody > tr.ant-table-row:hover > td { background: #eaecf0; }
+.pk-po-table .ant-table-tbody > tr.ant-table-row:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.pk-po-table .ant-table-row { cursor: pointer; }
+.pk-po-table .ant-table-pagination { padding: 0 16px; }
+.pk-po-cell { display: flex; align-items: flex-start; gap: 16px; }
+.pk-po-thumb { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 60px; height: 52px; border: 1px solid #fff; border-radius: 8px; background: #eaecf0; color: #667085; }
+.pk-po-thumb .badge { position: absolute; right: -3px; bottom: -3px; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: 1px solid #fff; border-radius: 4px; color: #fff; }
+.pk-po-text { min-width: 0; flex: 1; }
+.pk-po-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #101828; font-size: 14px; font-weight: 500; line-height: 22px; }
+.pk-po-title .ref { color: #667085; font-weight: 400; }
+.pk-po-time { margin-top: 4px; color: #475467; font-size: 12px; line-height: 16px; }
+.pk-po-stats { display: flex; align-items: center; gap: 16px; margin-top: 4px; color: #475467; font-size: 14px; line-height: 22px; }
+.pk-po-stats > span { display: inline-flex; align-items: center; gap: 4px; }
+.pk-po-stats .ant-btn { height: 22px; padding: 0; gap: 4px; color: #475467; font-weight: 400; }
+.pk-po-stats .ant-btn:hover { color: #105ce2 !important; background: transparent !important; }
+.pk-po-flag.ant-tag { margin: 0 0 0 6px; }
+.pk-po-plus.ant-btn { width: 24px; height: 24px; min-width: 24px; padding: 3px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #475467; }
+.pk-po-plus.ant-btn:hover { background: #dde1e7 !important; }
+.pk-po-owner { display: inline-flex; align-items: center; gap: 8px; max-width: 120px; color: #1d2939; }
+.pk-po-owner > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-po-owner .plogo { border-radius: 50% !important; }
+.pk-po-more.ant-btn { width: 32px; height: 32px; padding: 6px; border-radius: 8px; background: transparent; color: #667085; }
+
+/* Hộp bình luận gần toàn màn: cách mép 64/30, bo 8; đầu 61 cao viền dưới #dde1e7; vùng bình luận nền #e5ded8 bo 6 */
+.pk-po-cm-modal .ant-modal-content { display: flex; flex-direction: column; height: calc(100vh - 60px); padding: 0; border-radius: 8px; }
+.pk-po-cm-modal .ant-modal-header { margin: 0; padding: 16px 24px 12px; border-bottom: 1px solid #dde1e7; border-radius: 8px 8px 0 0; }
+.pk-po-cm-modal .ant-modal-title { color: rgba(0, 0, 0, 0.88); font-size: 16px; font-weight: 500; line-height: 24px; }
+.pk-po-cm-modal .ant-modal-close { top: 16px; inset-inline-end: 18px; width: 32px; height: 32px; color: #344054; }
+.pk-po-cm-modal .ant-modal-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 24px; border-left: 1px solid #eaecf0; }
+.pk-po-cm-label { color: #1d2939; font-size: 14px; line-height: 22px; }
+.pk-po-cm-bar { display: flex; align-items: center; gap: 8px; }
+.pk-po-cm-bar .sp { flex: 1; }
+.pk-po-cm-bar .pk-po-search.ant-input-affix-wrapper { width: 280px; }
+.pk-po-cm-list { flex: 1; min-height: 0; overflow: auto; padding: 16px 18px 4px 8px; background: #e5ded8; border-radius: 6px; }
+.pk-po-cm { display: flex; gap: 10px; max-width: 70%; margin-bottom: 12px; padding: 8px 12px; border-radius: 12px; background: #fff; cursor: pointer; }
+.pk-po-cm:hover { box-shadow: 0 1px 4px rgba(16, 24, 40, 0.12); }
+.pk-po-cm .av { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #d0d5dd; color: #344054; font-weight: 500; }
+.pk-po-cm .pk-po-who { color: #344054; font-weight: 500; }
+.pk-po-cm .pk-po-at { margin-left: 8px; color: #667085; font-size: 12px; font-weight: 400; }
+.pk-po-cm .tx { margin-top: 2px; white-space: pre-wrap; word-break: break-word; color: #1d2939; }
+.pk-po-cm .ph { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; color: #12b76a; font-size: 12px; }
+.pk-po-cm-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 48px; color: #667085; font-size: 14px; line-height: 22px; }
+.pk-spin { animation: pk-po-rot 0.9s linear infinite; }
+@keyframes pk-po-rot { to { transform: rotate(360deg); } }
+.pk-po-mask { background: rgba(71, 84, 103, 0.6) !important; }
+
+/* Ảnh thu nhỏ của bài: ảnh phủ kín ô; bài chỉ có chữ thì vẽ mấy chữ đầu trên nền màu nhạt */
+.pk-po-thumb { overflow: visible; }
+.pk-po-thumb.has-img { background: #fff; }
+.pk-po-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; display: block; }
+.pk-po-thumb.text { background: #eef4ff; color: #1d4ed8; }
+.pk-po-thumb .words { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; padding: 0 4px; font-size: 9px; line-height: 12px; text-align: center; word-break: break-word; }
+.pk-po-thumb.loading { animation: pk-po-pulse 1.2s ease-in-out infinite; }
+@keyframes pk-po-pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .pk-po-thumb.loading { animation: none; } }
+.pk-po-ref { color: #98a2b3; }
+.pk-po-time { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Bài viết Zalo OA: khối chỉ đọc đặt trên bảng bài có bình luận */
+.pk-po-zalo { border-bottom: 1px solid #dde1e7; }
+.pk-po-zalo-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px; }
+.pk-po-zalo-title { color: #101828; font-size: 15px; font-weight: 600; }
+.pk-po-zalo-head { display: flex; align-items: center; gap: 8px; padding: 4px 16px 12px; color: #344054; }
+.pk-po-zalo .ant-table-tbody > tr.ant-table-row:hover { box-shadow: none; }
+.pk-po-zalo-switch { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: #344054; }

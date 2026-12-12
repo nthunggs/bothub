@@ -1,0 +1,15 @@
+node_modules/
+dist/
+web/node_modules/
+web/dist/
+.env
+.env.*
+!.env.example
+data/
+backups/
+*.log
+eval/out/
+eval/cases.jsonl
+.DS_Store
+.codegraph/
+data-demo/

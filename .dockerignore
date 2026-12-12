@@ -1,0 +1,15 @@
+node_modules
+web/node_modules
+dist
+web/dist
+data
+backups
+.env
+.env.*
+!.env.example
+.git
+eval/out
+*.log
+.DS_Store
+data-demo
+wa-bridge
