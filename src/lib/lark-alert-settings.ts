@@ -18,6 +18,11 @@ export const LARK_ALERT_KEYS = {
   route: 'lark_alert_route',
   /** Webhook bot nhóm, đã mã hoá; chuỗi rỗng = đã xoá */
   webhook: 'lark_alert_webhook_enc',
+  /** Webhook bot của nhóm nhận cảnh báo đánh giá cần xử lý (nhóm quản lý), đã mã hoá; chuỗi rỗng hoặc chưa đặt = không gửi nhóm */
+  reviewWebhook: 'lark_alert_review_webhook_enc',
+  /** Nhóm nhận cảnh báo đánh giá qua chính bot của app Lark: mã nhóm và tên nhóm lúc chọn; chuỗi rỗng hoặc chưa đặt = không dùng */
+  reviewChatId: 'lark_alert_review_chat_id',
+  reviewChatName: 'lark_alert_review_chat_name',
 } as const;
 
 export type LarkAlertRoute = 'direct' | 'webhook';
@@ -34,6 +39,11 @@ export interface LarkAlertState {
   recipientOpenId: string;
   /** Webhook đang có hiệu lực (không gửi ra trình duyệt) */
   webhook: string;
+  /** Webhook của nhóm nhận cảnh báo đánh giá (không gửi ra trình duyệt); rỗng = chưa đặt */
+  reviewWebhook: string;
+  /** Nhóm nhận cảnh báo đánh giá qua bot của app Lark; rỗng = chưa chọn */
+  reviewChatId: string;
+  reviewChatName: string;
   /** Cấu hình đưa thẳng cho sendLarkAlert */
   config: LarkAlertConfig;
 }
@@ -89,6 +99,9 @@ export async function loadLarkAlertState(): Promise<LarkAlertState> {
     waitOnAt: typeof on === 'string' && !Number.isNaN(Date.parse(on)) ? on : null,
     recipientOpenId,
     webhook,
+    reviewWebhook: plainWebhook(s.get(LARK_ALERT_KEYS.reviewWebhook), ''),
+    reviewChatId: typeof s.get(LARK_ALERT_KEYS.reviewChatId) === 'string' ? (s.get(LARK_ALERT_KEYS.reviewChatId) as string) : '',
+    reviewChatName: typeof s.get(LARK_ALERT_KEYS.reviewChatName) === 'string' ? (s.get(LARK_ALERT_KEYS.reviewChatName) as string) : '',
     config: buildLarkAlertConfig({ appId: e.LARK_APP_ID, appSecret: e.LARK_APP_SECRET, route, recipientOpenId, webhook }),
   };
 }

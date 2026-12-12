@@ -281,6 +281,7 @@
 .pk-set-greview-stars { display: flex; flex-direction: column; gap: 6px; }
 .pk-set-greview-star { display: flex; align-items: center; gap: 12px; }
 .pk-set-greview-star > span { width: 84px; color: #f5a623; letter-spacing: 1px; }
+.pk-set-greview-alert { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .pk-set-greview-link { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
 .pk-set-greview-qr { flex: none; padding: 8px; background: #fff; border-radius: 8px; border: 1px solid #e4e7ec; }
 .pk-set-greview-link-main { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }

@@ -1,7 +1,8 @@
-// Vòng nền đánh giá Google: mỗi GOOGLE_CHECK_EVERY_MS đồng bộ các gian Google quá 15 phút chưa hỏi, rồi chạy luật số sao cho đánh giá mới.
+// Vòng nền đánh giá Google: mỗi GOOGLE_CHECK_EVERY_MS đồng bộ các gian Google quá 15 phút chưa hỏi, rồi chạy luật số sao cho đánh giá mới và các cảnh báo theo dõi.
 // Không có gian Google nào thì mỗi lượt chỉ là một câu truy vấn rỗng. Timer không giữ tiến trình sống.
 import { GOOGLE_SYNC_EVERY_MS, syncGoogleReviews } from '../inbox/google-review-sync.js';
 import { runGoogleReviewRules } from '../inbox/google-review-rules.js';
+import { runGoogleReviewAlerts, runGoogleSyncWatch } from '../inbox/google-review-alerts.js';
 import { logger } from './log.js';
 
 export const GOOGLE_CHECK_EVERY_MS = 5 * 60_000;
@@ -17,6 +18,11 @@ export async function googleReviewsTick(): Promise<void> {
   if (fresh) logger.info({ fresh }, 'có đánh giá Google mới');
   const rules = await runGoogleReviewRules();
   if (rules.done + rules.failed) logger.info(rules, 'đã chạy luật đánh giá Google');
+  // Cảnh báo theo dõi đánh giá cần xử lý (khách hạ sao, nhắc, quá hạn) và báo gian không đọc được đánh giá
+  const alerts = await runGoogleReviewAlerts();
+  if (alerts.sent) logger.info(alerts, 'đã gửi cảnh báo đánh giá Google');
+  const watch = await runGoogleSyncWatch();
+  if (watch.lost + watch.back) logger.info(watch, 'đã báo trạng thái đồng bộ đánh giá Google');
 }
 
 export function startGoogleReviewsLoop(): () => void {

@@ -57,6 +57,7 @@ type Db = typeof import('../../src/db/index.js');
 let db: Db;
 let sync: typeof import('../../src/inbox/google-review-sync.js');
 let rules: typeof import('../../src/inbox/google-review-rules.js');
+let alerts: typeof import('../../src/inbox/google-review-alerts.js');
 let logins: typeof import('../../src/channels/google/logins.js');
 let send: typeof import('../../src/inbox/send.js');
 let stats: typeof import('../../src/server/pk-statistics/reviews.js');
@@ -90,6 +91,7 @@ describe.skipIf(!bin)('đánh giá Google trong hộp thư (Postgres thật)', (
     await (await import('../../src/db/migrate.js')).migrate();
     sync = await import('../../src/inbox/google-review-sync.js');
     rules = await import('../../src/inbox/google-review-rules.js');
+    alerts = await import('../../src/inbox/google-review-alerts.js');
     logins = await import('../../src/channels/google/logins.js');
     send = await import('../../src/inbox/send.js');
     stats = await import('../../src/server/pk-statistics/reviews.js');
@@ -566,5 +568,121 @@ describe.skipIf(!bin)('đánh giá Google trong hộp thư (Postgres thật)', (
     const del = await (await admin.request('/oauth-config', { method: 'DELETE' })).json();
     expect(del).toMatchObject({ configured: true, source: 'env' });
     expect((await oauth.googleClient())!.id).not.toBe('123456789-abc.apps.googleusercontent.com');
+  });
+  // ---- Theo dõi đánh giá ở mức báo gấp: nhắc, quá hạn, khách hạ sao, mất đồng bộ ----
+  const track = (reviewId: string) => db.one<{ bad: boolean; lowered_from: number | null; alerted: boolean; reminded: boolean; escalated: boolean }>(
+    'SELECT bad_since IS NOT NULL AS bad, lowered_from, bad_alerted_at IS NOT NULL AS alerted, remind_at IS NOT NULL AS reminded, escalated_at IS NOT NULL AS escalated FROM google_reviews WHERE page_id=$1 AND review_id=$2',
+    [pageId, reviewId],
+  );
+  // Cài đặt lưu từ trước khi có người nhận và số giờ: phải chạy với mặc định (nhắc 2 giờ, quá hạn 24 giờ)
+  const urgentOn = () => db.query("INSERT INTO page_settings (page_id, key, value) VALUES ($1, 'google_review', $2::jsonb)", [pageId, JSON.stringify({ enabled: true, auto_send: false, actions: { s1: 'alert', s2: 'alert', s3: 'alert', s4: 'draft', s5: 'draft' }, tone: '' })]);
+  const age = (reviewId: string, hours: number) => db.query('UPDATE google_reviews SET bad_since = now() - make_interval(hours => $3::int) WHERE page_id=$1 AND review_id=$2', [pageId, reviewId, hours]);
+  const runRules = (got: string[], lark = true) => rules.runGoogleReviewRules({
+    draftAi: async () => ({ reply: { reply: 'Shop xin lỗi bạn' }, usage: { input: 1, output: 1, cacheRead: 0 }, raw: null, model: 'm', provider: { id: 1, name: 'x', kind: 'anthropic', model: 'm' }, costVnd: 0, attempts: [] }),
+    alert: async (text) => (got.push(text), lark),
+  });
+  const DAY = new Date('2026-12-10T03:00:00Z'); // 10:00 giờ Việt Nam
+  const NIGHT = new Date('2026-12-10T16:30:00Z'); // 23:30 giờ Việt Nam
+
+  it('đánh giá 1 sao mới: nhắc một lần sau 2 giờ chưa ai nhận (chỉ trong giờ), báo quá hạn sau 24 giờ chưa trả lời; gửi lỗi thì lượt sau gửi lại', async () => {
+    await urgentOn();
+    await runSync();
+    google.reviews = [review('b1', 'ONE', ago(0.2))];
+    await runSync();
+    const first: string[] = [];
+    await runRules(first);
+    expect(first[0]).toContain('1 sao mới');
+    expect(await track('b1')).toEqual({ bad: true, lowered_from: null, alerted: true, reminded: false, escalated: false });
+    const sent: [string, string][] = [];
+    const send = async (text: string, kind: string) => (sent.push([kind, text]), true);
+    expect(await alerts.runGoogleReviewAlerts({ send, now: DAY })).toEqual({ sent: 0, failed: 0 });
+    await age('b1', 3);
+    expect(await alerts.runGoogleReviewAlerts({ send, now: NIGHT })).toEqual({ sent: 0, failed: 0 });
+    expect(await alerts.runGoogleReviewAlerts({ send, now: DAY })).toEqual({ sent: 1, failed: 0 });
+    expect(sent[0]![0]).toBe('remind');
+    expect(sent[0]![1]).toContain('đã 3 giờ chưa ai nhận');
+    expect(await alerts.runGoogleReviewAlerts({ send, now: DAY })).toEqual({ sent: 0, failed: 0 });
+    await age('b1', 25);
+    expect(await alerts.runGoogleReviewAlerts({ send: async () => false, now: DAY })).toEqual({ sent: 0, failed: 1 });
+    expect(await track('b1')).toMatchObject({ reminded: true, escalated: false });
+    expect(await alerts.runGoogleReviewAlerts({ send, now: DAY })).toEqual({ sent: 1, failed: 0 });
+    expect(sent[1]![0]).toBe('escalate');
+    expect(sent[1]![1]).toContain('đã 25 giờ chưa có câu trả lời công khai');
+    expect(sent[1]![1]).toMatch(/\/admin\/p\/\d+\?c=\d+/);
+    expect(await track('b1')).toMatchObject({ reminded: true, escalated: true });
+    expect(await alerts.runGoogleReviewAlerts({ send, now: DAY })).toEqual({ sent: 0, failed: 0 });
+  });
+
+  it('đã có người nhận thì không nhắc nhưng quá hạn vẫn báo; đã trả lời công khai thì không báo gì; tin đầu chưa tới Lark thì vòng cảnh báo gửi lại', async () => {
+    await urgentOn();
+    await runSync();
+    google.reviews = [review('b2', 'TWO', ago(0.2)), review('b3', 'THREE', ago(0.1))];
+    await runSync();
+    await runRules([], false);
+    expect(await track('b2')).toMatchObject({ bad: true, alerted: false });
+    const sent: [string, string][] = [];
+    const send = async (text: string, kind: string) => (sent.push([kind, text]), true);
+    // Tin báo đầu gửi lại ngay, kể cả ngoài giờ
+    expect(await alerts.runGoogleReviewAlerts({ send, now: NIGHT })).toEqual({ sent: 2, failed: 0 });
+    expect(sent.map((s) => s[0])).toEqual(['new', 'new']);
+    expect(sent.map((s) => s[1]).join('\n')).toContain('3 sao mới');
+    const uid = (await db.one<{ id: number }>("INSERT INTO users (username, display_name, role) VALUES ('ql','Quản lý','agent') RETURNING id"))!.id;
+    await db.query('UPDATE conversations SET assignee_user_id=$2 WHERE id=$1', [(await conv('b2'))!.id, uid]);
+    await db.query('UPDATE google_reviews SET has_reply=true, reply_at=now() WHERE page_id=$1 AND review_id=$2', [pageId, 'b3']);
+    await age('b2', 3);
+    await age('b3', 3);
+    expect(await alerts.runGoogleReviewAlerts({ send, now: DAY })).toEqual({ sent: 0, failed: 0 });
+    await age('b2', 30);
+    await age('b3', 30);
+    expect(await alerts.runGoogleReviewAlerts({ send, now: DAY })).toEqual({ sent: 1, failed: 0 });
+    expect(sent[2]![0]).toBe('escalate');
+    expect(sent[2]![1]).toContain('2 sao');
+    expect(await track('b3')).toMatchObject({ reminded: false, escalated: false });
+  });
+
+  it('khách hạ 5 sao xuống 2 sao: báo "khách hạ" kèm lời mới và nhắc sửa câu trả lời cũ; sửa lên lại thì thôi theo dõi', async () => {
+    await urgentOn();
+    await runSync();
+    google.reviews = [review('c1', 'FIVE', ago(3), { reviewReply: { comment: 'Cảm ơn bạn', updateTime: ago(2) } })];
+    await runSync();
+    expect((await track('c1'))!.bad).toBe(false);
+    google.reviews = [review('c1', 'TWO', ago(0.1), { comment: 'Nhân viên thiếu nhiệt tình', reviewReply: { comment: 'Cảm ơn bạn', updateTime: ago(2) } })];
+    await runSync();
+    expect(await track('c1')).toEqual({ bad: true, lowered_from: 5, alerted: false, reminded: false, escalated: false });
+    const sent: [string, string][] = [];
+    expect(await alerts.runGoogleReviewAlerts({ send: async (text, kind) => (sent.push([kind, text]), true), now: NIGHT })).toEqual({ sent: 1, failed: 0 });
+    expect(sent[0]![0]).toBe('lowered');
+    expect(sent[0]![1]).toContain('từ 5 sao xuống 2 sao');
+    expect(sent[0]![1]).toContain('Nhân viên thiếu nhiệt tình');
+    expect(sent[0]![1]).toContain('Câu trả lời cũ');
+    // Câu trả lời có từ trước lúc hạ sao không tính là đã xử lý: quá hạn vẫn báo
+    await age('c1', 26);
+    await db.query("UPDATE google_reviews SET reply_at = now() - interval '40 hours' WHERE page_id=$1 AND review_id='c1'", [pageId]);
+    expect(await alerts.runGoogleReviewAlerts({ send: async (text, kind) => (sent.push([kind, text]), true), now: DAY })).toEqual({ sent: 1, failed: 0 });
+    expect(sent[1]![0]).toBe('escalate');
+    google.reviews = [review('c1', 'FIVE', ago(0.01), { comment: 'Đã được hỗ trợ', reviewReply: { comment: 'Cảm ơn bạn', updateTime: ago(2) } })];
+    await runSync();
+    expect(await track('c1')).toEqual({ bad: false, lowered_from: null, alerted: false, reminded: false, escalated: false });
+  });
+
+  it('gian không đọc được đánh giá quá 60 phút: báo một tin; đọc lại được thì báo một tin; gian tắt xử lý thì không báo', async () => {
+    await runSync();
+    const sent: [string, string][] = [];
+    const send = async (text: string, kind: string) => (sent.push([kind, text]), true);
+    await db.query("UPDATE page_review_sync SET status='no_permission', succeeded_at = now() - interval '90 minutes' WHERE page_id=$1", [pageId]);
+    expect(await alerts.runGoogleSyncWatch({ send })).toEqual({ lost: 0, back: 0 });
+    await urgentOn();
+    await db.query("UPDATE page_review_sync SET succeeded_at = now() - interval '30 minutes' WHERE page_id=$1", [pageId]);
+    expect(await alerts.runGoogleSyncWatch({ send })).toEqual({ lost: 0, back: 0 });
+    await db.query("UPDATE page_review_sync SET succeeded_at = now() - interval '90 minutes' WHERE page_id=$1", [pageId]);
+    expect(await alerts.runGoogleSyncWatch({ send })).toEqual({ lost: 1, back: 0 });
+    expect(sent[0]![0]).toBe('sync_lost');
+    expect(sent[0]![1]).toContain('đã 1 giờ 30 phút');
+    expect(sent[0]![1]).toContain('Google từ chối quyền');
+    expect(await alerts.runGoogleSyncWatch({ send })).toEqual({ lost: 0, back: 0 });
+    await db.query("UPDATE page_review_sync SET status='ok', succeeded_at = now() WHERE page_id=$1", [pageId]);
+    expect(await alerts.runGoogleSyncWatch({ send })).toEqual({ lost: 0, back: 1 });
+    expect(sent[1]![1]).toContain('Đã đọc lại được');
+    expect(await alerts.runGoogleSyncWatch({ send })).toEqual({ lost: 0, back: 0 });
   });
 });

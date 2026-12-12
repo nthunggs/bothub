@@ -17,6 +17,10 @@ export interface View {
   recipients: { id: number; name: string }[];
   webhook_set: boolean;
   webhook_tail: string;
+  review_webhook_set: boolean;
+  review_webhook_tail: string;
+  review_chat_set: boolean;
+  review_chat_name: string | null;
   server_watch: boolean;
   wait: boolean;
   wait_minutes: number;
@@ -28,6 +32,10 @@ interface Form {
   recipient: number | null;
   /** Webhook mới dán vào; để trống = giữ cái đang lưu */
   webhook: string;
+  /** Webhook mới của nhóm nhận cảnh báo đánh giá; để trống = giữ cái đang lưu */
+  reviewWebhook: string;
+  /** Nhóm mới chọn (bot của app nhắn vào); null = giữ nhóm đang lưu */
+  reviewChat: string | null;
   serverWatch: boolean;
   wait: boolean;
 }
@@ -54,13 +62,15 @@ export function useLarkAlert() {
   return { s, view, setView };
 }
 
-const formOf = (v: View): Form => ({ route: v.route, recipient: v.recipient_user_id, webhook: '', serverWatch: v.server_watch, wait: v.wait });
+const formOf = (v: View): Form => ({ route: v.route, recipient: v.recipient_user_id, webhook: '', reviewWebhook: '', reviewChat: null, serverWatch: v.server_watch, wait: v.wait });
 
 /** Thẻ Cảnh báo Lark. `waitMinutes` là ngưỡng khách chờ đang lưu (thẻ Khách chờ nhân viên), để nhãn đúng ngay sau khi đổi số phút. */
 export function LarkAlertCard({ lark, waitMinutes }: { lark: ReturnType<typeof useLarkAlert>; waitMinutes: number | null }) {
   const toast = useNotify();
   const { s, view, setView } = lark;
-  const [f, setF] = useState<Form>({ route: 'direct', recipient: null, webhook: '', serverWatch: true, wait: false });
+  const [f, setF] = useState<Form>({ route: 'direct', recipient: null, webhook: '', reviewWebhook: '', reviewChat: null, serverWatch: true, wait: false });
+  // Các nhóm Lark mà bot của app đang ở (để chọn nhóm quản lý nhận cảnh báo đánh giá)
+  const chats = useApi<{ chats: { id: string; name: string }[]; error: string | null }>('/lark-alert/chats');
   const [busy, setBusy] = useState(false);
   const [testing, setTesting] = useState(false);
 
@@ -68,7 +78,7 @@ export function LarkAlertCard({ lark, waitMinutes }: { lark: ReturnType<typeof u
     if (view) setF(formOf(view));
   }, [view]);
 
-  const dirty = !!view && (f.route !== view.route || f.recipient !== view.recipient_user_id || f.webhook.trim() !== '' || f.serverWatch !== view.server_watch || f.wait !== view.wait);
+  const dirty = !!view && (f.route !== view.route || f.recipient !== view.recipient_user_id || f.webhook.trim() !== '' || f.reviewWebhook.trim() !== '' || f.reviewChat !== null || f.serverWatch !== view.server_watch || f.wait !== view.wait);
 
   const save = async (): Promise<void> => {
     if (!view) return;
@@ -76,6 +86,8 @@ export function LarkAlertCard({ lark, waitMinutes }: { lark: ReturnType<typeof u
     if (f.route !== view.route) body.route = f.route;
     if (f.recipient !== null && f.recipient !== view.recipient_user_id) body.recipient_user_id = f.recipient;
     if (f.webhook.trim()) body.webhook = f.webhook.trim();
+    if (f.reviewWebhook.trim()) body.review_webhook = f.reviewWebhook.trim();
+    if (f.reviewChat !== null) body.review_chat_id = f.reviewChat;
     if (f.serverWatch !== view.server_watch) body.server_watch = f.serverWatch;
     if (f.wait !== view.wait) body.wait = f.wait;
     setBusy(true);
@@ -99,6 +111,31 @@ export function LarkAlertCard({ lark, waitMinutes }: { lark: ReturnType<typeof u
       toast(errMsg(e), 'error');
     } finally {
       setTesting(false);
+    }
+  };
+
+  const testReviewGroup = async (): Promise<void> => {
+    setTesting(true);
+    try {
+      const r = await api<{ ok: boolean }>('/lark-alert/test', { method: 'POST', body: { target: 'review_group' } });
+      if (r.ok) toast('Nhóm đã nhận tin thử');
+      else toast('Nhóm không nhận tin thử. Kiểm webhook còn đúng và bot chưa bị gỡ khỏi nhóm', 'error');
+    } catch (e) {
+      toast(errMsg(e), 'error');
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  const clearReviewGroup = async (which: 'review_webhook' | 'review_chat_id'): Promise<void> => {
+    setBusy(true);
+    try {
+      setView(await api<View>('/lark-alert', { method: 'PUT', body: { [which]: '' } }));
+      toast(which === 'review_chat_id' ? 'Bot của app thôi gửi cảnh báo đánh giá vào nhóm' : 'Đã bỏ webhook của nhóm nhận cảnh báo đánh giá');
+    } catch (e) {
+      toast(errMsg(e), 'error');
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -165,6 +202,45 @@ export function LarkAlertCard({ lark, waitMinutes }: { lark: ReturnType<typeof u
               checked={f.wait}
               onChange={(val) => setF((o) => ({ ...o, wait: val }))}
             />
+            <h4 className="pk-bs-subhead">Đánh giá cần xử lý</h4>
+            <div className="pk-bs-note"><span>Nhóm quản lý nhận mọi tin về đánh giá ở mức "báo gấp" của các gian (bật và chọn người nhận riêng ở Cài đặt gian → Xử lý đánh giá Google). Chọn một trong hai cách dưới đây.</span></div>
+            <div className="pk-bot-form-grid">
+              <Field
+                label={`Nhóm có ${botLabel(view)}`}
+                hint="Thêm bot này vào nhóm Lark (Cài đặt nhóm → Bot → Thêm bot), rồi chọn nhóm ở đây. Không cần tạo bot riêng cho nhóm."
+              >
+                <Select<string>
+                  value={f.reviewChat ?? undefined}
+                  placeholder={view.review_chat_set ? `Đang gửi vào: ${view.review_chat_name}` : 'Chọn nhóm bot đang ở'}
+                  onChange={(val) => setF((o) => ({ ...o, reviewChat: val }))}
+                  options={(chats.data?.chats ?? []).map((g) => ({ value: g.id, label: g.name }))}
+                  loading={chats.loading} disabled={!view.bot.configured}
+                  notFoundContent={chats.data?.error ?? 'Bot chưa ở trong nhóm nào'}
+                  showSearch optionFilterProp="label"
+                />
+                {chats.data?.error && <div className="pk-set-row-desc" style={{ marginTop: 4 }}>{chats.data.error}</div>}
+              </Field>
+              <Field
+                label="Hoặc bot riêng của nhóm (webhook)"
+                hint="Trong nhóm Lark: Cài đặt nhóm → Bot → Thêm bot → Custom Bot, rồi chép Webhook URL dán vào đây. Địa chỉ được mã hoá khi lưu và không hiện lại."
+              >
+                <Input.Password
+                  autoComplete="off"
+                  value={f.reviewWebhook}
+                  placeholder={view.review_webhook_set ? `Đang lưu, kết thúc bằng ${view.review_webhook_tail}. Dán địa chỉ mới để đổi` : 'https://open.larksuite.com/open-apis/bot/v2/hook/…'}
+                  onChange={(e) => setF((o) => ({ ...o, reviewWebhook: e.target.value }))}
+                />
+              </Field>
+              {(view.review_webhook_set || view.review_chat_set) && (
+                <Field label="Nhóm đang lưu" hint="Gửi một tin thử vào nhóm, hoặc bỏ để thôi gửi.">
+                  <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    <Button loading={testing} disabled={dirty} title={dirty ? 'Lưu trước rồi gửi tin thử' : undefined} onClick={() => void testReviewGroup()}>Gửi tin thử vào nhóm</Button>
+                    {view.review_chat_set && <Button danger disabled={busy} onClick={() => void clearReviewGroup('review_chat_id')}>Bỏ nhóm của bot</Button>}
+                    {view.review_webhook_set && <Button danger disabled={busy} onClick={() => void clearReviewGroup('review_webhook')}>Bỏ webhook</Button>}
+                  </span>
+                </Field>
+              )}
+            </div>
           </>
         )}
       </CardLoad>

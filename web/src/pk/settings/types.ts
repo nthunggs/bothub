@@ -36,6 +36,12 @@ export interface GoogleReviewValue {
   auto_send: boolean;
   actions: { s1: GoogleReviewAction; s2: GoogleReviewAction; s3: GoogleReviewAction; s4: GoogleReviewAction; s5: GoogleReviewAction };
   tone: string;
+  /** Người dùng botHub nhận tin Lark khi gian có đánh giá ở mức "báo gấp" */
+  alert_user_ids: number[];
+  /** Giờ chưa ai nhận thì nhắc; 0 = không nhắc */
+  remind_hours: number;
+  /** Giờ chưa có câu trả lời công khai thì báo quá hạn; 0 = không báo */
+  escalate_hours: number;
 }
 
 /** Cài đặt "Chuyển tin về Lark và tự dịch" (khớp src/inbox/lark-forward/settings.ts) */

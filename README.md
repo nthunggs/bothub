@@ -131,3 +131,6 @@ Xem `deploy/DEPLOY.md`.
 - Mọi giá trong câu trả lời phải khớp giá vừa tra; câu cấm (chữa bệnh, giá đại lý, hứa giảm giá) bị chặn.
 - Nhân viên trả lời thì bot gắn thẻ "Nhân viên đang xử lý" và im đến khi gỡ thẻ.
 - Log không chứa token, khoá hay nội dung chat.
+
+## Giấy phép
+MIT, xem `LICENSE`.

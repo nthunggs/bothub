@@ -14,6 +14,8 @@ export interface LarkAlertConfig {
   openId: string;
   /** Webhook bot tuỳ chỉnh của nhóm; chỉ nhận https */
   webhook: string;
+  /** Mã nhóm Lark mà bot của app đang ở: có thì bot của app nhắn vào nhóm này thay cho tin riêng */
+  chatId?: string;
 }
 
 let cached: { key: string; token: string; expiresAt: number } | null = null;
@@ -26,7 +28,7 @@ export function resetLarkAlertTokenCache(): void {
 }
 
 export function canSendDirect(c: LarkAlertConfig): boolean {
-  return !!(c.appId && c.appSecret && c.openId);
+  return !!(c.appId && c.appSecret && (c.openId || c.chatId));
 }
 
 export function canSendWebhook(c: LarkAlertConfig): boolean {
@@ -78,7 +80,7 @@ async function getToken(c: LarkAlertConfig, fetchFn: typeof fetch): Promise<stri
 }
 
 /** Gửi tin riêng cho một người qua app Lark; trả message_id của tin vừa gửi; null khi lỗi, chuỗi rỗng khi Lark nhận nhưng không trả mã tin. */
-export async function sendLarkDirectMessage(c: Pick<LarkAlertConfig, 'appId' | 'appSecret' | 'openId'>, text: string, fetchFn: typeof fetch = fetch): Promise<string | null> {
+export async function sendLarkDirectMessage(c: Pick<LarkAlertConfig, 'appId' | 'appSecret' | 'openId' | 'chatId'>, text: string, fetchFn: typeof fetch = fetch): Promise<string | null> {
   return sendLarkDirect(c, 'text', { text }, fetchFn);
 }
 
@@ -87,15 +89,16 @@ export async function sendLarkDirectCard(c: Pick<LarkAlertConfig, 'appId' | 'app
   return sendLarkDirect(c, 'interactive', card, fetchFn);
 }
 
-async function sendLarkDirect(c: Pick<LarkAlertConfig, 'appId' | 'appSecret' | 'openId'>, msgType: 'text' | 'interactive', content: object, fetchFn: typeof fetch): Promise<string | null> {
+async function sendLarkDirect(c: Pick<LarkAlertConfig, 'appId' | 'appSecret' | 'openId' | 'chatId'>, msgType: 'text' | 'interactive', content: object, fetchFn: typeof fetch): Promise<string | null> {
   const cfg: LarkAlertConfig = { ...c, webhook: '' };
   try {
     const token = await getToken(cfg, fetchFn);
     if (!token) return null;
-    const body = await callJson(fetchFn, `${LARK_API}/im/v1/messages?receive_id_type=open_id`, {
+    // Có mã nhóm thì nhắn vào nhóm (bot của app phải đang ở trong nhóm); không thì nhắn riêng cho một người
+    const body = await callJson(fetchFn, `${LARK_API}/im/v1/messages?receive_id_type=${c.chatId ? 'chat_id' : 'open_id'}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ receive_id: c.openId, msg_type: msgType, content: JSON.stringify(content) }),
+      body: JSON.stringify({ receive_id: c.chatId || c.openId, msg_type: msgType, content: JSON.stringify(content) }),
     });
     if (body?.code === 0) {
       const id = (body.data as { message_id?: unknown } | undefined)?.message_id;
@@ -148,6 +151,44 @@ export async function getLarkBotName(app: Pick<LarkAlertConfig, 'appId' | 'appSe
     return body?.code === 0 && typeof name === 'string' && name ? name : null;
   } catch {
     return null;
+  }
+}
+
+export interface LarkChat {
+  id: string;
+  name: string;
+}
+export type LarkChatsResult = { ok: true; chats: LarkChat[] } | { ok: false; reason: 'no_app' | 'no_scope' | 'failed' };
+/** Mã Lark trả khi app thiếu quyền gọi một API */
+const LARK_NO_SCOPE = 99991672;
+const CHAT_PAGES_MAX = 5;
+
+/**
+ * Các nhóm Lark mà bot của app đang là thành viên (để chọn nhóm nhận cảnh báo). App cần quyền đọc danh sách nhóm (im:chat:readonly);
+ * thiếu quyền trả no_scope. Tối đa 500 nhóm.
+ */
+export async function listLarkBotChats(app: Pick<LarkAlertConfig, 'appId' | 'appSecret'>, fetchFn: typeof fetch = fetch): Promise<LarkChatsResult> {
+  if (!app.appId || !app.appSecret) return { ok: false, reason: 'no_app' };
+  try {
+    const token = await getToken({ ...app, openId: '', webhook: '' }, fetchFn);
+    if (!token) return { ok: false, reason: 'failed' };
+    const chats: LarkChat[] = [];
+    let pageToken = '';
+    for (let i = 0; i < CHAT_PAGES_MAX; i++) {
+      const body = await callJson(fetchFn, `${LARK_API}/im/v1/chats?page_size=100${pageToken ? `&page_token=${encodeURIComponent(pageToken)}` : ''}`, { headers: { Authorization: `Bearer ${token}` } });
+      if (body?.code === LARK_NO_SCOPE) return { ok: false, reason: 'no_scope' };
+      if (body?.code !== 0) return { ok: false, reason: 'failed' };
+      const data = (body.data ?? {}) as { items?: { chat_id?: unknown; name?: unknown }[]; has_more?: unknown; page_token?: unknown };
+      for (const c of Array.isArray(data.items) ? data.items : []) {
+        if (typeof c.chat_id === 'string' && c.chat_id) chats.push({ id: c.chat_id, name: typeof c.name === 'string' && c.name ? c.name.slice(0, 120) : 'Nhóm chưa đặt tên' });
+      }
+      pageToken = data.has_more === true && typeof data.page_token === 'string' ? data.page_token : '';
+      if (!pageToken) break;
+    }
+    return { ok: true, chats };
+  } catch (e) {
+    logger.warn({ err: (e as Error).name }, 'đọc danh sách nhóm Lark của bot lỗi');
+    return { ok: false, reason: 'failed' };
   }
 }
 

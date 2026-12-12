@@ -179,6 +179,19 @@ describe.skipIf(!bin)('màn hội thoại kiểu Pancake trên Postgres thật',
       expect((await list(app, `page_ids=${p1}`)).ids).not.toContain(ids.fb);
     });
 
+    it('hội thoại là đánh giá Google: danh sách trả số sao và còn chờ câu trả lời công khai không; hội thoại khác thì không có sao', async () => {
+      const row = async (): Promise<{ review_stars: number | null; review_open: boolean }> =>
+        (await list(app, 'done=all')).rows.find((r) => r.id === ids.plain) as unknown as { review_stars: number | null; review_open: boolean };
+      expect(await row()).toMatchObject({ review_stars: null, review_open: false });
+      await db.query("INSERT INTO google_reviews (page_id, review_id, conversation_id, stars, review_updated_at, has_reply) VALUES ($1, 'rv-1', $2, 2, now(), false)", [p1, ids.plain]);
+      expect(await row()).toMatchObject({ review_stars: 2, review_open: true });
+      await db.query("UPDATE google_reviews SET has_reply = true, reply_at = now() WHERE review_id = 'rv-1'");
+      expect(await row()).toMatchObject({ review_stars: 2, review_open: false });
+      // Khách hạ sao sau khi đã được trả lời: lại tính là còn chờ tới khi có câu trả lời mới
+      await db.query("UPDATE google_reviews SET bad_since = now() + interval '1 minute' WHERE review_id = 'rv-1'");
+      expect(await row()).toMatchObject({ review_stars: 2, review_open: true });
+    });
+
     it('chi tiết hội thoại có tổng số tin (khách, bot, nhân viên) cho khối khách ở màn tạo đơn; hội thoại không có tin thì 0', async () => {
       const detail = async (id: number | undefined): Promise<{ conversation: { message_count: number; order_count: number } }> => (await (await app.request(`/pk/conversations/${id}`)).json()) as { conversation: { message_count: number; order_count: number } };
       expect((await detail(ids.plain)).conversation).toMatchObject({ message_count: 2, order_count: 0 });

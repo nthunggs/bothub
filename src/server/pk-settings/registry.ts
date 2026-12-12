@@ -172,9 +172,10 @@ export function describeValue(key: string, v: unknown): string {
     return `${p.enabled ? 'Bật' : 'Tắt'}: ${p.templates.length} mẫu câu, ${p.closings.length} lời kết, ${p.stickers?.length ?? 0} nhãn dán, xưng hô ${p.male}/${p.female}/${p.unknown}`;
   }
   if (key === 'google_review' && typeof v === 'object') {
-    const g = v as { enabled: boolean; auto_send: boolean; actions: Record<string, string>; tone: string };
+    const g = v as { enabled: boolean; auto_send: boolean; actions: Record<string, string>; tone: string; alert_user_ids?: number[]; remind_hours?: number; escalate_hours?: number };
     const name: Record<string, string> = { auto: 'tự gửi', draft: 'nháp', alert: 'báo gấp', none: 'bỏ qua' };
-    return `${g.enabled ? 'Bật' : 'Tắt'}${g.auto_send ? ', cho tự gửi' : ''}: ${[1, 2, 3, 4, 5].map((n) => `${n} sao ${name[g.actions[`s${n}`] ?? ''] ?? '?'}`).join(', ')}; giọng văn ${g.tone.length} ký tự`;
+    const follow = `${g.alert_user_ids?.length ?? 0} người nhận cảnh báo, nhắc sau ${g.remind_hours ?? 2} giờ, báo quá hạn sau ${g.escalate_hours ?? 24} giờ`;
+    return `${g.enabled ? 'Bật' : 'Tắt'}${g.auto_send ? ', cho tự gửi' : ''}: ${[1, 2, 3, 4, 5].map((n) => `${n} sao ${name[g.actions[`s${n}`] ?? ''] ?? '?'}`).join(', ')}; giọng văn ${g.tone.length} ký tự; ${follow}`;
   }
   if (key === 'lark_forward' && typeof v === 'object') {
     const f = v as { enabled: boolean; recipient_open_id: string; default_lang: keyof typeof FORWARD_LANGS; translate_quality?: string; tone?: string };

@@ -1,6 +1,6 @@
 // Cài đặt chung của gian Google: "Xử lý đánh giá Google" (luật số sao, giọng văn AI, công tắc tự gửi) và "Xin đánh giá" (link, mã QR để in).
 // Khớp src/inbox/google-review-settings.ts. Mặc định tắt hết; tự gửi lên Google cần bật riêng.
-import { Alert, Button, Card, Checkbox, Input, QRCode, Select } from 'antd';
+import { Alert, Button, Card, Checkbox, Input, InputNumber, QRCode, Select } from 'antd';
 import { Copy, DownloadSimple } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { App as AntApp } from 'antd';
@@ -64,6 +64,9 @@ export function GoogleReviewCard() {
   const [saving, setSaving] = useState(false);
   useEffect(() => setV(cur), [cur]);
   const editable = can('google_review');
+  // Danh sách người chọn được và nhóm quản lý đã đặt chưa (màn Cảnh báo Lark, chỉ Quản trị đọc được)
+  const lark = useApi<{ recipients: { id: number; name: string }[]; review_webhook_set: boolean; review_chat_set: boolean }>(editable ? '/lark-alert' : null);
+  const anyAlert = STARS.some((n) => v.actions[`s${n}`] === 'alert');
   const dirty = JSON.stringify({ ...v, tone: v.tone.trim() }) !== JSON.stringify(cur);
   const setAction = (n: number, a: GoogleReviewAction): void => setV({ ...v, actions: { ...v.actions, [`s${n}`]: a } });
   const anyAuto = STARS.some((n) => v.actions[`s${n}`] === 'auto');
@@ -101,6 +104,34 @@ export function GoogleReviewCard() {
           </div>
           <div className="pk-set-row-desc">"Báo gấp": hội thoại nổi lên đầu kèm dòng báo, và gửi tin Lark cảnh báo nếu Quản trị đã cài ở Cài đặt bot. Đánh giá đã có câu trả lời thì bỏ qua.</div>
           {v.enabled && v.auto_send && anyAuto && <Alert type="warning" showIcon message="AI sẽ tự đăng câu trả lời công khai cho các mức sao để Tự gửi. Nên thử vài đánh giá ở chế độ nháp trước khi bật." />}
+
+          <div className="pk-set-prc-head">Cảnh báo cho mức "báo gấp"</div>
+          <div className="pk-set-row-desc">
+            Tin Lark gửi riêng cho từng người chọn dưới đây và vào nhóm quản lý (đặt ở Cài đặt bot, thẻ Cảnh báo Lark). Chưa chọn ai và chưa đặt nhóm thì tin về nơi nhận cảnh báo chung.
+            Khách sửa đánh giá cũ xuống mức báo gấp cũng được báo.
+          </div>
+          <label className="pk-set-greview-alert">
+            <span>Người nhận của gian này</span>
+            <Select<number[]>
+              mode="multiple" style={{ minWidth: 320, flex: 1 }} maxCount={10} disabled={!editable || !v.enabled}
+              value={v.alert_user_ids} placeholder={editable ? 'Chọn người nhận, ví dụ quản lý cửa hàng' : `${v.alert_user_ids.length} người`}
+              options={(lark.data?.recipients ?? v.alert_user_ids.map((id) => ({ id, name: `Người dùng ${id}` }))).map((u) => ({ value: u.id, label: u.name }))}
+              optionFilterProp="label" loading={lark.loading}
+              onChange={(ids) => setV({ ...v, alert_user_ids: ids })}
+            />
+          </label>
+          <div className="pk-set-row-desc">Chỉ chọn được người đã đăng nhập botHub bằng Lark.{lark.data && !lark.data.review_webhook_set && !lark.data.review_chat_set ? ' Chưa đặt nhóm quản lý nhận cảnh báo.' : ''}</div>
+          <label className="pk-set-greview-alert">
+            <span>Nhắc lại khi chưa ai nhận sau</span>
+            <InputNumber min={0} max={72} precision={0} disabled={!editable || !v.enabled} value={v.remind_hours} onChange={(n) => setV({ ...v, remind_hours: n ?? 0 })} />
+            <span>giờ</span>
+          </label>
+          <label className="pk-set-greview-alert">
+            <span>Báo quá hạn khi chưa có câu trả lời công khai sau</span>
+            <InputNumber min={0} max={168} precision={0} disabled={!editable || !v.enabled} value={v.escalate_hours} onChange={(n) => setV({ ...v, escalate_hours: n ?? 0 })} />
+            <span>giờ</span>
+          </label>
+          <div className="pk-set-row-desc">Đặt 0 để tắt. Tin nhắc và tin quá hạn chỉ gửi trong khoảng 8–21 giờ; tin quá hạn gửi thêm cho nơi nhận cảnh báo chung.{v.enabled && !anyAlert ? ' Hiện chưa mức sao nào đặt "báo gấp" nên không có tin nào được gửi.' : ''}</div>
 
           <div className="pk-set-prc-head">Giọng văn và quy tắc riêng cho AI</div>
           <Input.TextArea

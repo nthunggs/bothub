@@ -76,12 +76,20 @@ const VIEWERS_SQL = (me: number): string => `COALESCE((SELECT json_agg(vu.displa
 const SYNCED_ORDERS_SQL = 'FROM conversation_sapo_orders so WHERE so.conversation_id = c.id AND NOT so.cancelled';
 const HAS_ORDER_SQL = `(EXISTS (SELECT 1 FROM draft_orders od WHERE od.conversation_id = c.id AND od.status = 'approved') OR EXISTS (SELECT 1 FROM messages om WHERE om.conversation_id = c.id AND om.meta ? 'order_id') OR EXISTS (SELECT 1 ${SYNCED_ORDERS_SQL}))`;
 
+/**
+ * Hội thoại là một đánh giá Google: số sao (null với hội thoại khác) và đánh giá còn chờ câu trả lời công khai không.
+ * Khách hạ sao sau khi đã được trả lời thì tính là còn chờ tới khi có câu trả lời mới. Danh sách dùng hai cột này để tô nền thẻ 1–3 sao.
+ */
+const REVIEW_STARS_SQL = '(SELECT NULLIF(gr.stars, 0) FROM google_reviews gr WHERE gr.conversation_id = c.id LIMIT 1)';
+const REVIEW_OPEN_SQL = 'COALESCE((SELECT NOT gr.has_reply OR (gr.bad_since IS NOT NULL AND gr.reply_at < gr.bad_since) FROM google_reviews gr WHERE gr.conversation_id = c.id LIMIT 1), false)';
+
 const ROW_COLS = (me: number): string => `c.id, c.page_id, p.name AS page_name, p.code AS page_code, p.platform, p.channel_kind, c.source, c.customer_name, ${customerAvatarUrlSql('c')} AS customer_avatar_url,
   c.status, c.last_preview, c.last_message_at, c.last_customer_at,
   (c.last_message_at IS NOT NULL AND (c.last_customer_at IS NULL OR c.last_message_at > c.last_customer_at)) AS last_from_page,
   ${UNREAD_EXPR} AS unread, ${starredSql(me)} AS starred, c.has_phone, ${HAS_ORDER_SQL} AS has_order, (SELECT count(*)::int ${SYNCED_ORDERS_SQL}) AS order_count, (SELECT max(so.created_on) ${SYNCED_ORDERS_SQL}) AS last_order_at, c.customer_phone, c.needs_check, c.needs_check_note, c.handoff_note,
   c.assignee_user_id, c.assigned_at, c.waiting_since, u.display_name AS assignee, c.spam_reported_at, c.blocked_at,
   ${IS_AD_SQL} AS from_ad, CASE WHEN ${IS_AD_SQL} THEN COALESCE(c.source_ref->>'title', c.meta->>'ad_title') END AS ad_title,
+  ${REVIEW_STARS_SQL} AS review_stars, ${REVIEW_OPEN_SQL} AS review_open,
   ${VIEWERS_SQL(me)} AS viewers, ${LABELS_SQL} AS labels`;
 
 /** Gian trong phạm vi của người gọi (để chặn page_ids lạ: lọc theo phạm vi vẫn đúng, ở đây chỉ để báo 404 sớm khi chọn gian ngoài phạm vi). */

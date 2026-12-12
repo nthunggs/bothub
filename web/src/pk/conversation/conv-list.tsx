@@ -69,9 +69,11 @@ function Row({ c, selected, merged, me, showAssignee, showViewer, fullTagName, o
   const waiting = c.status === 'staff' && c.assignee_user_id === null;
   const lateWait = waiting && c.waiting_since !== null && Date.now() - new Date(c.waiting_since).getTime() >= 15 * 60_000;
   const viewers = showViewer ? c.viewers : [];
+  // Đánh giá 1–3 sao chưa có câu trả lời công khai: tô nền thẻ theo mức sao để nổi giữa danh sách
+  const lowReview = c.review_stars !== null && c.review_stars <= 3 && c.review_open ? ` rv-${c.review_stars}` : '';
   return (
     <button
-      type="button" className={`pk-row${selected ? ' sel' : ''}${c.unread > 0 ? ' unread' : ''}${viewers.length > 0 ? ' has-viewing' : ''}`} onClick={() => onPick(c.id)}
+      type="button" className={`pk-row${selected ? ' sel' : ''}${c.unread > 0 ? ' unread' : ''}${viewers.length > 0 ? ' has-viewing' : ''}${lowReview}`} onClick={() => onPick(c.id)}
       style={merged ? { boxShadow: `inset 4px 0 0 ${platformStyle(c.platform).bar}` } : undefined}
       aria-current={selected ? 'true' : undefined} title={c.customer_name ?? 'Khách chưa rõ tên'}
     >
@@ -93,6 +95,11 @@ function Row({ c, selected, merged, me, showAssignee, showViewer, fullTagName, o
         </span>
         <span className="pk-row-chips">
           <span className="pk-row-tags">
+            {c.review_stars !== null && (
+              <span className={`pk-chip pk-chip-stars${c.review_stars <= 3 ? ` s${c.review_stars}` : ''}`} title={`Đánh giá ${c.review_stars} sao${c.review_stars <= 3 ? (c.review_open ? ', chưa có câu trả lời công khai' : ', đã trả lời') : ''}`}>
+                ★ {c.review_stars}
+              </span>
+            )}
             {waiting && <span className={`pk-chip pk-chip-state${lateWait ? ' late' : ''}`}>Chờ nhân viên</span>}
             {c.status === 'closed' && <span className="pk-chip pk-chip-state done">Đã xong</span>}
             {c.blocked_at && <span className="pk-chip pk-chip-state late">Đã chặn</span>}

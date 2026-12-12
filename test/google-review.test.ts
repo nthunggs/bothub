@@ -9,6 +9,7 @@ import { exchangeGoogleCode, GBP_SCOPE, googleAccessToken, googleAuthUrl, google
 import { env } from '../src/config.js';
 import { googleReviewReply } from '../src/channels/google/reply.js';
 import { autoSendRefusal, draftSystem, draftUserMessage } from '../src/inbox/google-review-draft.js';
+import { inRemindWindow, pickTargets, reviewAlertText, reviewGroupConfigs } from '../src/inbox/google-review-alerts.js';
 import { commentOfReviewText } from '../src/inbox/google-review-rules.js';
 import { actionFor, DEFAULT_GOOGLE_REVIEW, parseGoogleReviewSettings } from '../src/inbox/google-review-settings.js';
 
@@ -148,8 +149,51 @@ describe('luật số sao, AI soạn', () => {
     expect(actionFor(on, 5)).toBe('draft');
     expect(actionFor({ ...on, auto_send: true }, 5)).toBe('auto');
     expect(actionFor(on, 1)).toBe('alert');
-    expect(actionFor(on, 0)).toBe('draft');
+    expect(actionFor(on, 3)).toBe('alert');
+    expect(actionFor(on, 0)).toBe('alert');
     expect(parseGoogleReviewSettings({ enabled: 'co' })).toEqual(DEFAULT_GOOGLE_REVIEW);
+  });
+
+  it('cài đặt lưu từ trước khi có người nhận cảnh báo vẫn đọc được, lấy mặc định cho phần thiếu; quá 10 người hay số giờ lạ thì bỏ', () => {
+    const old = { enabled: true, auto_send: true, actions: { s1: 'alert', s2: 'alert', s3: 'draft', s4: 'auto', s5: 'auto' }, tone: 'Xưng shop' };
+    expect(parseGoogleReviewSettings(old)).toEqual({ ...old, alert_user_ids: [], remind_hours: 2, escalate_hours: 24 });
+    expect(parseGoogleReviewSettings({ ...old, alert_user_ids: [3, 7], remind_hours: 0, escalate_hours: 48 })).toMatchObject({ alert_user_ids: [3, 7], remind_hours: 0, escalate_hours: 48 });
+    expect(parseGoogleReviewSettings({ ...old, alert_user_ids: Array.from({ length: 11 }, (_, i) => i + 1) })).toEqual(DEFAULT_GOOGLE_REVIEW);
+    expect(parseGoogleReviewSettings({ ...old, remind_hours: -1 })).toEqual(DEFAULT_GOOGLE_REVIEW);
+  });
+
+  it('nơi nhận cảnh báo: người của gian và nhóm quản lý; chưa đặt thì nơi nhận chung; tin quá hạn gửi thêm nơi nhận chung, không gửi trùng một người', () => {
+    const user = (openId: string) => ({ appId: 'a', appSecret: 's', openId, webhook: '' });
+    const group = { appId: '', appSecret: '', openId: '', webhook: 'https://open.larksuite.com/open-apis/bot/v2/hook/nhom-12345678' };
+    const general = user('ou_chung');
+    const none = { appId: '', appSecret: '', openId: '', webhook: '' };
+    expect(pickTargets({ users: [], groups: [], general }, false)).toEqual([general]);
+    expect(pickTargets({ users: [], groups: [], general: none }, true)).toEqual([]);
+    expect(pickTargets({ users: [user('ou_ql')], groups: [group], general }, false)).toEqual([user('ou_ql'), group]);
+    expect(pickTargets({ users: [user('ou_ql')], groups: [group], general }, true)).toEqual([user('ou_ql'), group, general]);
+    expect(pickTargets({ users: [user('ou_chung')], groups: [], general }, true)).toEqual([user('ou_chung')]);
+    // Nhóm quản lý: bot của app vào nhóm đã chọn và/hoặc webhook bot riêng; app chưa cấu hình thì không gửi qua bot của app
+    const app = { LARK_APP_ID: 'a', LARK_APP_SECRET: 's' };
+    expect(reviewGroupConfigs({ reviewChatId: 'oc_nhom', reviewWebhook: group.webhook }, app)).toEqual([{ appId: 'a', appSecret: 's', openId: '', webhook: '', chatId: 'oc_nhom' }, group]);
+    expect(reviewGroupConfigs({ reviewChatId: 'oc_nhom', reviewWebhook: '' }, { LARK_APP_ID: '', LARK_APP_SECRET: '' })).toEqual([]);
+  });
+
+  it('chữ cảnh báo: đủ bốn loại, lời khách cắt 160 ký tự và bỏ ký tự chèn; khung giờ nhắc 8–21 giờ Việt Nam', () => {
+    const info = { page_id: 4, conversation_id: 9, stars: 2, lowered_from: 5, page_name: 'Cửa hàng A', page_code: 'GG·A', customer_name: 'Khách <b>', comment: `dòng 1\n<script>${'x'.repeat(300)}`, hours: 26, old_reply: true };
+    const t = reviewAlertText('lowered', info, 'https://bot.example.com/');
+    expect(t.split('\n')[0]).toBe('[botHub] Khách hạ đánh giá Google từ 5 sao xuống 2 sao');
+    expect(t).toContain('Gian: GG·A · Cửa hàng A');
+    expect(t).toContain('Câu trả lời cũ');
+    expect(t).toContain('Mở: https://bot.example.com/admin/p/4?c=9');
+    expect(t).not.toMatch(/[<>]/);
+    expect(t.split('\n').find((l) => l.startsWith('Lời: '))!.length).toBe(165);
+    expect(reviewAlertText('new', { ...info, comment: '' }, 'https://bot.example.com')).not.toContain('Lời:');
+    expect(reviewAlertText('remind', info, 'https://bot.example.com').split('\n')[0]).toBe('[botHub] Nhắc: đánh giá Google 2 sao đã 26 giờ chưa ai nhận');
+    expect(reviewAlertText('escalate', info, 'https://bot.example.com').split('\n')[0]).toBe('[botHub] Quá hạn: đánh giá Google 2 sao đã 26 giờ chưa có câu trả lời công khai');
+    expect(inRemindWindow(new Date('2026-12-10T01:00:00Z'))).toBe(true); // 08:00
+    expect(inRemindWindow(new Date('2026-12-10T00:59:00Z'))).toBe(false); // 07:59
+    expect(inRemindWindow(new Date('2026-12-10T13:59:00Z'))).toBe(true); // 20:59
+    expect(inRemindWindow(new Date('2026-12-10T14:00:00Z'))).toBe(false); // 21:00
   });
 
   it('lời nhắc: có giọng văn của gian, lời khách để trong ngoặc như dữ liệu, ẩn danh thì không có tên', () => {

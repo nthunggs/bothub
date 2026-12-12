@@ -7,6 +7,7 @@ import { GbpError, listGbpReviews, replyMessageId, reviewMessageId, reviewText, 
 import { locationLogin } from '../channels/google/logins.js';
 import { saveRows, saveStatus, type SyncStatus } from '../worker/page-reviews.js';
 import { log } from '../server/logger.js';
+import { trackStarChange } from './google-review-alerts.js';
 import { attributeNewReview } from './google-review-ask.js';
 import { inboxRepo } from './repo.js';
 import type { InboundMessage } from './types.js';
@@ -51,7 +52,7 @@ async function storeReview(page: Target, rv: GbpReview, initial: boolean): Promi
     ...(rv.avatarUrl ? { customerAvatar: rv.avatarUrl } : {}),
     at: rv.updatedAt, dedupeKey: `google:${page.id}:${reviewMessageId(rv)}`, history: initial,
   };
-  const prev = await one<{ conversation_id: number }>('SELECT conversation_id FROM google_reviews WHERE page_id=$1 AND review_id=$2', [page.id, rv.reviewId]);
+  const prev = await one<{ conversation_id: number; stars: number }>('SELECT conversation_id, stars FROM google_reviews WHERE page_id=$1 AND review_id=$2', [page.id, rv.reviewId]);
   const got = await inboxRepo.ingest(page.id, customer);
   const convId = got.conv.id;
   let replyNew = false;
@@ -76,6 +77,10 @@ async function storeReview(page: Target, rv: GbpReview, initial: boolean): Promi
        reply_at = CASE WHEN EXCLUDED.has_reply THEN EXCLUDED.reply_at ELSE google_reviews.reply_at END, updated_at=now()`,
     [page.id, rv.reviewId, convId, rv.stars, rv.updatedAt, rv.reply !== null, rv.reply?.updatedAt ?? null, ruleState, rv.createdAt],
   );
+  // Khách sửa số sao: hạ xuống mức báo gấp thì theo dõi lại và báo; sửa lên thì thôi theo dõi (lỗi ở đây không chặn việc nhập đánh giá)
+  if (!initial && prev && Number(prev.stars) !== rv.stars) {
+    await trackStarChange(page.id, rv.reviewId, Number(prev.stars), rv.stars).catch((e: unknown) => log.warn({ err: (e as Error).name, page: page.id }, 'Ghi nhận khách sửa số sao đánh giá Google lỗi'));
+  }
   // Đánh giá mới: ghép với lượt xin đánh giá / nhân viên được nhắc tên (lỗi ghép không chặn việc nhập đánh giá)
   if (isNew) {
     await attributeNewReview(page.id, rv).catch((e: unknown) => log.warn({ err: (e as Error).name, page: page.id }, 'Ghép đánh giá Google với nhân viên lỗi'));

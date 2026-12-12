@@ -1,6 +1,6 @@
 // Gửi cảnh báo Lark: tin riêng qua app, dự phòng webhook, không cấu hình thì im, token dùng lại, lỗi không ném ra ngoài.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { larkAlertConfigured, resetLarkAlertTokenCache, sendLarkAlert, type LarkAlertConfig } from '../src/lib/lark-alert.js';
+import { larkAlertConfigured, listLarkBotChats, resetLarkAlertTokenCache, sendLarkAlert, type LarkAlertConfig } from '../src/lib/lark-alert.js';
 
 const full: LarkAlertConfig = { appId: 'cli_x', appSecret: 'sec', openId: 'ou_1', webhook: 'https://open.larksuite.com/hook/x' };
 const tokenRes = () => new Response(JSON.stringify({ code: 0, tenant_access_token: 't-abc', expire: 7200 }), { status: 200 });
@@ -106,5 +106,40 @@ describe('gửi cảnh báo Lark', () => {
     expect(larkAlertConfigured({ ...full, webhook: '' })).toBe(true);
     expect(larkAlertConfigured({ ...full, openId: '' })).toBe(true);
     expect(larkAlertConfigured({ ...full, openId: '', webhook: '' })).toBe(false);
+  });
+
+  it('có mã nhóm: bot của app nhắn vào nhóm (receive_id_type=chat_id), không cần open_id', async () => {
+    const f = fake();
+    const c = { appId: 'cli_x', appSecret: 'sec', openId: '', webhook: '', chatId: 'oc_nhom' };
+    expect(larkAlertConfigured(c)).toBe(true);
+    expect(await sendLarkAlert(c, 'vào nhóm', asFetch(f))).toBe(true);
+    expect(String(f.mock.calls[1]![0])).toBe('https://open.larksuite.com/open-apis/im/v1/messages?receive_id_type=chat_id');
+    expect(JSON.parse(String(f.mock.calls[1]![1]?.body))).toMatchObject({ receive_id: 'oc_nhom', msg_type: 'text' });
+  });
+});
+
+describe('các nhóm Lark mà bot của app đang ở', () => {
+  const app = { appId: 'cli_x', appSecret: 'sec' };
+  const chatsFetch = (pages: unknown[]) => {
+    let i = 0;
+    return vi.fn(async (url: unknown) => (String(url).includes('tenant_access_token') ? tokenRes() : new Response(JSON.stringify(pages[i++] ?? { code: 1 }), { status: 200 })));
+  };
+
+  it('đọc hết các trang, bỏ dòng thiếu mã nhóm, nhóm chưa có tên vẫn hiện', async () => {
+    const f = chatsFetch([
+      { code: 0, data: { items: [{ chat_id: 'oc_1', name: 'Ban điều hành' }, { name: 'thiếu mã' }], has_more: true, page_token: 'p2' } },
+      { code: 0, data: { items: [{ chat_id: 'oc_2', name: '' }], has_more: false } },
+    ]);
+    expect(await listLarkBotChats(app, asFetch(f))).toEqual({ ok: true, chats: [{ id: 'oc_1', name: 'Ban điều hành' }, { id: 'oc_2', name: 'Nhóm chưa đặt tên' }] });
+    expect(String(f.mock.calls[2]![0])).toContain('page_token=p2');
+  });
+
+  it('app thiếu quyền đọc danh sách nhóm thì báo no_scope; chưa cấu hình app thì no_app và không gọi mạng; lỗi khác là failed', async () => {
+    expect(await listLarkBotChats(app, asFetch(chatsFetch([{ code: 99991672, msg: 'Access denied' }])))).toEqual({ ok: false, reason: 'no_scope' });
+    const f = chatsFetch([]);
+    expect(await listLarkBotChats({ appId: '', appSecret: '' }, asFetch(f))).toEqual({ ok: false, reason: 'no_app' });
+    expect(f).not.toHaveBeenCalled();
+    resetLarkAlertTokenCache();
+    expect(await listLarkBotChats(app, asFetch(chatsFetch([{ code: 230001 }])))).toEqual({ ok: false, reason: 'failed' });
   });
 });

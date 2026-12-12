@@ -55,6 +55,10 @@ export interface ConvRow {
   /** Khách đến từ quảng cáo; tiêu đề (hoặc null) */
   from_ad: boolean;
   ad_title: string | null;
+  /** Hội thoại là một đánh giá Google: số sao 1–5; null với hội thoại khác hoặc đánh giá không có sao */
+  review_stars: number | null;
+  /** Đánh giá còn chờ câu trả lời công khai (thẻ 1–3 sao được tô nền tới khi trả lời xong) */
+  review_open: boolean;
 }
 
 export interface ConvDetailRow extends ConvRow {

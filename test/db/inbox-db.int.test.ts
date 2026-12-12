@@ -283,6 +283,24 @@ describe.skipIf(!bin)('hộp thư trên Postgres thật', () => {
     expect(JSON.stringify(auditRows)).not.toContain('abcdefgh');
     expect(JSON.stringify(auditRows)).not.toContain('ou_lan');
 
+    // Nhóm nhận cảnh báo đánh giá: chỉ nhận webhook Lark, lưu mã hoá, không trả địa chỉ ra ngoài; chuỗi rỗng là bỏ nhóm
+    expect((await call('admin', 'POST', '/la/test', { target: 'review_group' })).status).toBe(400);
+    expect((await call('admin', 'PUT', '/la', { review_webhook: 'https://evil.example/open-apis/bot/v2/hook/abcdefgh1234' })).status).toBe(400);
+    const groupHook = 'https://open.larksuite.com/open-apis/bot/v2/hook/nhom-quan-ly-5678';
+    const withGroup = await call('admin', 'PUT', '/la', { review_webhook: groupHook });
+    expect(withGroup.json).toMatchObject({ review_webhook_set: true, review_webhook_tail: '5678' });
+    expect(JSON.stringify(withGroup.json)).not.toContain(groupHook);
+    expect((await loadLarkAlertState()).reviewWebhook).toBe(groupHook);
+    expect(JSON.stringify(await db.query("SELECT value FROM settings WHERE key = 'lark_alert_review_webhook_enc'"))).not.toContain('nhom-quan-ly');
+    expect((await call('admin', 'PUT', '/la', { review_webhook: '' })).json.review_webhook_set).toBe(false);
+    expect((await loadLarkAlertState()).reviewWebhook).toBe('');
+    // Nhóm qua bot của app: máy chủ chưa cấu hình app Lark thì không có danh sách nhóm và không chọn được nhóm
+    const chats = await call('admin', 'GET', '/la/chats');
+    expect(chats.json.chats).toEqual([]);
+    expect(String(chats.json.error)).toContain('chưa cấu hình app Lark');
+    expect((await call('admin', 'PUT', '/la', { review_chat_id: 'oc_nhom' })).status).toBe(400);
+    expect((await loadLarkAlertState()).reviewChatId).toBe('');
+
     // Tắt báo máy chủ; bật báo khách chờ: hội thoại đã quá ngưỡng từ trước lúc bật không báo, hội thoại quá ngưỡng sau đó mới báo
     expect((await call('admin', 'PUT', '/la', { server_watch: false })).json.server_watch).toBe(false);
     expect((await loadLarkAlertState()).serverWatchEnabled).toBe(false);

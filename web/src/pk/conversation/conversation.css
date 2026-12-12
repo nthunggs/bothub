@@ -74,6 +74,18 @@
 .pk-row:not(.unread) .pk-row-prev { color: #667085; }
 .pk-row:not(.unread) .pk-row-time { color: #667085; }
 .pk-row:not(.unread) .pk-ava.row { opacity: .7; }
+/* Đánh giá 1–3 sao chưa có câu trả lời công khai: nền theo mức sao (đỏ, cam, vàng), đậm hơn nền "chưa đọc"; thẻ đang chọn giữ màu chọn */
+.pk-row.rv-1 { background: #fecdca; }
+.pk-row.rv-1:hover { background: #fdb5b0; }
+.pk-row.rv-2 { background: #fddcab; }
+.pk-row.rv-2:hover { background: #fbcd8a; }
+.pk-row.rv-3 { background: #fef0a5; }
+.pk-row.rv-3:hover { background: #fde77a; }
+.pk-row[class*=" rv-"] .pk-row-name { color: #101828; font-weight: 600; }
+.pk-chip.pk-chip-stars { background: #f2f4f7; color: #475467; font-weight: 600; }
+.pk-chip.pk-chip-stars.s1 { background: #d92d20; color: #fff; }
+.pk-chip.pk-chip-stars.s2 { background: #e8590c; color: #fff; }
+.pk-chip.pk-chip-stars.s3 { background: #dc9c00; color: #fff; }
 .pk-row.sel, .pk-row.sel:hover { background: #bae0ff; }
 .pk-row:focus-visible { outline: 2px solid #1677ff; outline-offset: -2px; }
 .pk-row-ava-wrap { flex: none; margin-top: 18px; }

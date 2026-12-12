@@ -5,7 +5,8 @@ import { z } from 'zod';
 import { integ } from '../../lib/integration-config.js';
 import { getSetting, query, setSetting } from '../../db/index.js';
 import { encrypt, last4 } from '../../lib/crypto.js';
-import { getLarkBotName, larkAlertConfigured, sendLarkAlert } from '../../lib/lark-alert.js';
+import { getLarkBotName, larkAlertConfigured, listLarkBotChats, sendLarkAlert } from '../../lib/lark-alert.js';
+import { reviewGroupConfigs } from '../../inbox/google-review-alerts.js';
 import { LARK_ALERT_KEYS, LARK_WEBHOOK_RE, loadLarkAlertState } from '../../lib/lark-alert-settings.js';
 import { requireRole } from '../access.js';
 import { audit } from '../audit.js';
@@ -44,6 +45,12 @@ async function view(fetchFn: typeof fetch = fetch): Promise<Record<string, unkno
     recipients: users.map((u) => ({ id: u.id, name: u.display_name })),
     webhook_set: Boolean(st.webhook),
     webhook_tail: st.webhook ? last4(st.webhook) : '',
+    /** Nhóm nhận cảnh báo đánh giá cần xử lý (webhook bot nhóm) */
+    review_webhook_set: Boolean(st.reviewWebhook),
+    review_webhook_tail: st.reviewWebhook ? last4(st.reviewWebhook) : '',
+    /** Nhóm nhận cảnh báo đánh giá qua chính bot của app Lark */
+    review_chat_set: Boolean(st.reviewChatId),
+    review_chat_name: st.reviewChatId ? st.reviewChatName || 'Nhóm đã chọn' : null,
     server_watch: st.serverWatchEnabled,
     wait: st.waitEnabled,
     wait_minutes: typeof waitMinutes === 'number' ? waitMinutes : 15,
@@ -53,6 +60,20 @@ async function view(fetchFn: typeof fetch = fetch): Promise<Record<string, unkno
 
 larkAlertRoutes.get('/', async (c) => c.json(await view()));
 
+const CHATS_ERROR: Record<'no_app' | 'no_scope' | 'failed', string> = {
+  no_app: 'Máy chủ chưa cấu hình app Lark nên chưa dùng được bot của app',
+  no_scope: 'App Lark chưa có quyền đọc danh sách nhóm (im:chat:readonly). Thêm quyền này cho app và phát hành bản mới của app, rồi thử lại',
+  failed: 'Lark chưa trả được danh sách nhóm, thử lại sau',
+};
+
+// Các nhóm Lark mà bot của app đang ở, để chọn nhóm quản lý nhận cảnh báo đánh giá
+larkAlertRoutes.get('/chats', async (c) => {
+  const e = integ();
+  const list = await listLarkBotChats({ appId: e.LARK_APP_ID, appSecret: e.LARK_APP_SECRET });
+  c.header('Cache-Control', 'private, no-store');
+  return c.json(list.ok ? { chats: list.chats, error: null } : { chats: [], error: CHATS_ERROR[list.reason] });
+});
+
 const Patch = z
   .object({
     server_watch: z.boolean(),
@@ -61,6 +82,10 @@ const Patch = z
     recipient_user_id: z.number().int().positive(),
     /** Chuỗi rỗng = xoá webhook đang lưu */
     webhook: z.string().trim().max(400),
+    /** Webhook bot của nhóm nhận cảnh báo đánh giá; chuỗi rỗng = xoá */
+    review_webhook: z.string().trim().max(400),
+    /** Mã nhóm Lark mà bot của app đang ở (lấy từ GET /chats); chuỗi rỗng = bỏ nhóm */
+    review_chat_id: z.string().trim().max(100),
   })
   .partial()
   .strict();
@@ -95,6 +120,28 @@ larkAlertRoutes.put('/', async (c) => {
     webhook = body.webhook;
   }
 
+  if (body.review_webhook !== undefined && body.review_webhook !== st.reviewWebhook) {
+    if (body.review_webhook && !LARK_WEBHOOK_RE.test(body.review_webhook)) throw new HttpError(400, 'Webhook phải là địa chỉ bot tuỳ chỉnh của Lark, dạng https://open.larksuite.com/open-apis/bot/v2/hook/…');
+    before.review_webhook = st.reviewWebhook ? 'đã có' : 'chưa có';
+    after.review_webhook = body.review_webhook ? 'đã đổi' : 'đã xoá';
+    writes.push([LARK_ALERT_KEYS.reviewWebhook, body.review_webhook ? encrypt(body.review_webhook) : '']);
+  }
+
+  if (body.review_chat_id !== undefined && body.review_chat_id !== st.reviewChatId) {
+    let name = '';
+    if (body.review_chat_id) {
+      // Chỉ nhận nhóm mà bot của app đang là thành viên: bot không ở trong nhóm thì không nhắn được
+      const list = await listLarkBotChats({ appId: e.LARK_APP_ID, appSecret: e.LARK_APP_SECRET });
+      if (!list.ok) throw new HttpError(400, CHATS_ERROR[list.reason]);
+      const chat = list.chats.find((x) => x.id === body.review_chat_id);
+      if (!chat) throw new HttpError(400, 'Bot của app Lark không ở trong nhóm này. Thêm bot vào nhóm rồi chọn lại');
+      name = chat.name;
+    }
+    before.review_chat = st.reviewChatId ? st.reviewChatName || 'đã có' : 'chưa có';
+    after.review_chat = body.review_chat_id ? name : 'đã bỏ';
+    writes.push([LARK_ALERT_KEYS.reviewChatId, body.review_chat_id], [LARK_ALERT_KEYS.reviewChatName, name]);
+  }
+
   const route = body.route ?? st.route;
   if (route === 'webhook' && !webhook) throw new HttpError(400, 'Muốn gửi qua bot của nhóm thì dán webhook của bot đó trước');
   if (route === 'direct' && body.route !== undefined) {
@@ -125,10 +172,23 @@ larkAlertRoutes.put('/', async (c) => {
   return c.json(await view());
 });
 
+const TestBody = z.object({ target: z.enum(['general', 'review_group']) }).partial().strict();
+
 larkAlertRoutes.post('/test', async (c) => {
+  const { target = 'general' } = await parseBody(c, TestBody);
   const st = await loadLarkAlertState();
-  if (!larkAlertConfigured(st.config)) throw new HttpError(400, 'Chưa có nơi nhận: chọn người nhận hoặc dán webhook của bot nhóm rồi lưu');
   const user = c.get('user');
+  if (target === 'review_group') {
+    const e = integ();
+    const groups = reviewGroupConfigs(st, e);
+    if (!groups.length) throw new HttpError(400, 'Chưa có nhóm nhận cảnh báo đánh giá: chọn nhóm có bot của app, hoặc dán webhook của bot nhóm, rồi lưu');
+    const text = `[botHub] Tin thử cảnh báo đánh giá, do ${user.display_name} bấm ở Cài đặt bot. Nhóm này sẽ nhận tin khi có đánh giá cần xử lý.`;
+    // Mọi đường đang đặt đều phải nhận được thì mới báo đạt
+    const ok = (await Promise.all(groups.map((g) => sendLarkAlert(g, text)))).every(Boolean);
+    await audit(user.id, 'LARK_ALERT_TEST', 'settings', null, undefined, { ok, target });
+    return c.json({ ok });
+  }
+  if (!larkAlertConfigured(st.config)) throw new HttpError(400, 'Chưa có nơi nhận: chọn người nhận hoặc dán webhook của bot nhóm rồi lưu');
   const ok = await sendLarkAlert(st.config, `[botHub] Tin thử cảnh báo, do ${user.display_name} bấm ở Cài đặt bot. Nhận được tin này là đường cảnh báo đang chạy.`);
   await audit(user.id, 'LARK_ALERT_TEST', 'settings', null, undefined, { ok });
   return c.json({ ok });

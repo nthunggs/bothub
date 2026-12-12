@@ -2,6 +2,7 @@
   "name": "bot-cs",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "botHub: hộp thư chung đa kênh (Facebook, Instagram, WhatsApp, Shopee, TikTok, Zalo) có bot AI, thống kê và chấm điểm CS",
   "type": "module",
   "engines": {

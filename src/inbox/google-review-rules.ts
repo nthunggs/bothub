@@ -2,10 +2,8 @@
 // Chạy ở worker sau mỗi vòng đồng bộ. Công tắc tổng tắt thì không gọi AI, không gửi gì.
 import { env } from '../config.js';
 import { one, query } from '../db/index.js';
-import { sendLarkAlert, larkAlertConfigured } from '../lib/lark-alert.js';
-import { loadLarkAlertState } from '../lib/lark-alert-settings.js';
 import { googleReviewReply } from '../channels/google/reply.js';
-import { cleanName } from '../worker/wait-alert.js';
+import { commentOfReviewText, reviewAlertTargets, reviewAlertText, sendReviewAlert, trackNewBadReview } from './google-review-alerts.js';
 import { autoSendRefusal, draftGoogleReply, type DraftAi } from './google-review-draft.js';
 import { actionFor, pageGoogleReviewSettings, type ReviewAction } from './google-review-settings.js';
 import { inboxRepo } from './repo.js';
@@ -32,21 +30,7 @@ interface Pending {
   text: string | null;
 }
 
-/** Lời khách từ tin đánh giá (bỏ hàng sao ở đầu). */
-export function commentOfReviewText(t: string | null): string {
-  if (!t) return '';
-  const lines = t.split('\n');
-  if (/^[★☆]+/.test(lines[0] ?? '')) {
-    const first = lines[0]!.replace(/^[★☆]+\s*/, '').replace(/^\(không viết lời\)$/, '');
-    return [first, ...lines.slice(1)].join('\n').trim();
-  }
-  return t === '(đánh giá không có lời)' ? '' : t.trim();
-}
-
-async function defaultAlert(text: string): Promise<boolean> {
-  const st = await loadLarkAlertState();
-  return larkAlertConfigured(st.config) ? sendLarkAlert(st.config, text) : false;
-}
+export { commentOfReviewText };
 
 async function finish(p: Pending, state: 'done' | 'skipped' | 'failed', action: ReviewAction, note: string | null, draft?: string): Promise<void> {
   await query(
@@ -167,16 +151,14 @@ async function handleOne(p: Pending, deps: RuleDeps): Promise<'done' | 'skipped'
   }
   if (action === 'alert') {
     await inboxRepo.botHandoff(p.conversation_id, `Đánh giá ${p.stars || '?'} sao: cần người phụ trách xử lý, AI đã soạn nháp`);
-    const link = `${env().APP_ORIGIN.replace(/\/+$/, '')}/admin/p/${p.page_id}?c=${p.conversation_id}`;
-    const excerpt = comment.replace(/[<>\r\n\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').slice(0, 160);
-    const text = [
-      `[botHub] Đánh giá Google ${p.stars || '?'} sao mới, cần xử lý`,
-      `Gian: ${cleanName(p.page_code ?? p.page_name)}${p.page_code ? ` · ${cleanName(p.page_name)}` : ''}`,
-      `Khách: ${cleanName(p.customer_name)}`,
-      ...(excerpt ? [`Lời: ${excerpt}`] : []),
-      `Mở: ${link}`,
-    ].join('\n');
-    const sent = await (deps.alert ?? defaultAlert)(text).catch(() => false);
+    const text = reviewAlertText('new', {
+      page_id: p.page_id, conversation_id: p.conversation_id, stars: p.stars, lowered_from: null,
+      page_name: p.page_name, page_code: p.page_code, customer_name: p.customer_name, comment,
+    }, env().APP_ORIGIN);
+    // Gửi người nhận của gian và nhóm quản lý; chưa đặt thì gửi nơi nhận cảnh báo chung
+    const sent = await (deps.alert ? deps.alert(text) : reviewAlertTargets(settings.alert_user_ids).then((t) => sendReviewAlert(t, text))).catch(() => false);
+    // Theo dõi tới khi có câu trả lời công khai: nhắc khi chưa ai nhận, báo khi quá hạn. Tin đầu chưa tới Lark thì vòng cảnh báo gửi lại
+    await trackNewBadReview(p.page_id, p.review_id, sent);
     await finish(p, 'done', action, sent ? 'đã báo Lark' : 'chưa cài Lark cảnh báo hoặc gửi lỗi', draft);
     return 'done';
   }
